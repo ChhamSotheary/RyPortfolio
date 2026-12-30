@@ -57,7 +57,7 @@ export default function Hero() {
             <div className="portrait-frame">
               <div className="portrait-card">
                 <div className="portrait-image portrait-gradient">
-                  <img src="/images/imageprofile.png" alt="CHHAM SOTHEARY" className="object-cover object-top w-full h-full" />
+                  <img src="/images/imageprofile.png" alt="CHHAM SOTHEARY" className="z-10 opacity-100 brightness-100 contrast-105 object-cover object-top w-full h-full" />
                 </div>
                 <div className="floating-badge badge-top-left">
                   <img src={techBadges[0].icon} alt={techBadges[0].name} />

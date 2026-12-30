@@ -293,6 +293,10 @@
   object-position: top;
   background: var(--elev);
   display: block;
+  opacity: 1;
+  brightness: 1;
+  contrast: 1.05;
+  z-index: 10;
 }
 
 /* Subtle dark bottom gradient overlay so portrait blends behind code card */
@@ -300,10 +304,10 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(7, 11, 24, 0.8), transparent 40%, transparent);
+  background: linear-gradient(to top, rgba(7, 11, 24, 0.65), transparent 40%, transparent);
   border-radius: 24px;
   pointer-events: none;
-  z-index: 1;
+  z-index: 20;
 }
 
 /* Faint tilted glowing outline/frame behind portrait */
@@ -335,7 +339,7 @@
   font-size: 0.78rem;
   font-weight: 600;
   backdrop-filter: blur(8px);
-  z-index: 20;
+  z-index: 30;
 }
 
 .hero-section .floating-badge img {
@@ -373,7 +377,7 @@
   border-radius: 16px;
   box-shadow: var(--shadow);
   backdrop-filter: blur(16px);
-  z-index: 30;
+  z-index: 40;
   overflow: hidden;
   display: flex;
   flex-direction: column;
