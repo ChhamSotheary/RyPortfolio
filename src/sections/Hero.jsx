@@ -1,51 +1,93 @@
+import { Mail, MapPin, ArrowRight } from 'lucide-react'
 import profile from '../data/profile'
+import '../styles/hero.css'
 
-const chips = ['React', 'JavaScript', 'Bootstrap']
+const techBadges = [
+  { name: 'React', icon: 'https://cdn.simpleicons.org/react/61DAFB' },
+  { name: 'JavaScript', icon: 'https://cdn.simpleicons.org/javascript/F7DF1E' },
+  { name: 'Bootstrap', icon: 'https://cdn.simpleicons.org/bootstrap/7952B3' },
+]
 
-const [firstName, lastName] = profile.name.split(' ')
+const codeTokens = `\
+<span class="kw">const</span> <span class="id">dev</span> <span class="punc">=</span> {
+  <span class="id">role</span><span class="punc">:</span> <span class="str">'Frontend'</span><span class="punc">,</span>
+  <span class="id">from</span><span class="punc">:</span> <span class="str">'Cambodia'</span><span class="punc">,</span>
+  <span class="id">learning</span><span class="punc">:</span> <span class="bool">true</span>
+<span class="punc">};</span>`
 
 export default function Hero() {
   return (
-    <section id="home" className="section hero">
-      <div className="container hero-grid">
+    <section id="home" className="hero-section section">
+      <div className="hero-grid">
         <div className="hero-left reveal">
-          <span className="availability-badge">AVAILABLE FOR INTERNSHIP</span>
-          <span className="hero-eyebrow">{profile.intro}</span>
+          <div className="availability-badge">
+            <span className="status-dot" aria-hidden="true"></span>
+            AVAILABLE FOR INTERNSHIP OPPORTUNITIES
+          </div>
           <h1 className="hero-title">
-            <span className="hero-first">{firstName}</span>
-            <span className="hero-last">{lastName}</span>
+            <span className="hero-hi">Hi, I'm</span>
+            <span className="hero-name">{profile.name}</span>
           </h1>
-          <p className="hero-role">Frontend Developer</p>
-          <span className="code-badge">&lt;student /&gt;</span>
+          <div className="hero-role-row">
+            <span className="hero-role">{profile.role}</span>
+            <span className="code-badge">&lt;student /&gt;</span>
+          </div>
           <p className="hero-desc">{profile.description}</p>
           <div className="hero-buttons">
-            <a className="btn btn-primary" href="#projects">Explore My Work</a>
-            <a className="btn btn-secondary" href="#contact">Contact Me</a>
+            <a className="btn btn-hero-primary" href="#projects">
+              Explore My Work <ArrowRight size={16} className="btn-arrow" />
+            </a>
+            <a className="btn btn-hero-secondary" href="#contact">Contact Me</a>
           </div>
-          <div className="hero-info">
-            <span>Cambodia</span>
-            <span>Frontend Developer</span>
-            <span>Student / Junior</span>
+          <div className="hero-contact-row">
+            <div className="contact-item">
+              <Mail size={16} />
+              <span>{profile.email}</span>
+            </div>
+            <div className="contact-item">
+              <MapPin size={16} />
+              <span>Svay Rieng, Cambodia</span>
+            </div>
           </div>
         </div>
         <div className="hero-right reveal">
+          <div className="portrait-glow" aria-hidden="true" />
           <div className="portrait-frame">
             <div className="portrait-card">
-              <img src="/images/imagemy.png" alt="CHHAM SOTHEARY" />
-              <div className="chips">
-                {chips.map((c) => (
-                  <span key={c} className="chip">{c}</span>
-                ))}
+              <div className="portrait-image">
+                <img src="/images/imagemy.png" alt="CHHAM SOTHEARY" />
+              </div>
+              <div className="floating-badge badge-top-left">
+                <img src={techBadges[0].icon} alt={techBadges[0].name} />
+                <span>{techBadges[0].name}</span>
+              </div>
+              <div className="floating-badge badge-mid-right">
+                <img src={techBadges[1].icon} alt={techBadges[1].name} />
+                <span>{techBadges[1].name}</span>
+              </div>
+              <div className="floating-badge badge-bottom-left">
+                <img src={techBadges[2].icon} alt={techBadges[2].name} />
+                <span>{techBadges[2].name}</span>
               </div>
             </div>
-            <div className="snippet-card">
-              <pre><code>{profile.heroSnippet}</code></pre>
+            <div className="code-window">
+              <div className="window-header">
+                <div className="window-dots">
+                  <span className="dot dot-red" aria-hidden="true"></span>
+                  <span className="dot dot-yellow" aria-hidden="true"></span>
+                  <span className="dot dot-green" aria-hidden="true"></span>
+                </div>
+              </div>
+              <pre className="code-snippet" dangerouslySetInnerHTML={{ __html: codeTokens }} />
             </div>
           </div>
         </div>
       </div>
       <div className="scroll-indicator">
-        <span />
+        <div className="mouse">
+          <div className="wheel" aria-hidden="true" />
+        </div>
+        <span className="scroll-label">SCROLL</span>
       </div>
     </section>
   )
