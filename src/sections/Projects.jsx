@@ -1,10 +1,13 @@
+import { ExternalLink } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import projects from '../data/projects'
+import '../styles/projects.css'
 
 export default function Projects() {
   return (
-    <section id="projects" className="section">
-      <div className="container">
+    <section id="projects" className="projects-page section">
+      <div className="container section-grid">
+        <div className="section-glow" aria-hidden="true" />
         <SectionHeading
           eyebrow="THINGS I'VE BEEN BUILDING"
           title="Featured Projects"
@@ -12,13 +15,22 @@ export default function Projects() {
         />
         <div className="projects-grid">
           {projects.map((p) => (
-            <div key={p.id} className="card project-card reveal">
-              <div className="project-image">
+            <div key={p.id} className="project-card reveal">
+              <div className="project-thumb">
                 <img src={p.image} alt={p.alt} loading="lazy" />
-                {p.status && <span className="coming-soon">{p.status}</span>}
+                {p.status ? (
+                  <>
+                    <div className="project-preview-coming" aria-hidden="true" />
+                    <span className="coming-soon-badge">{p.status}</span>
+                  </>
+                ) : (
+                  <div className="project-vignette" aria-hidden="true" />
+                )}
               </div>
               <div className="project-body">
-                <span className="project-number">{p.number ? `PROJECT ${p.number}` : ''}</span>
+                <span className="project-eyebrow">
+                  {p.number ? `PROJECT ${p.number}` : ''}
+                </span>
                 <h3>{p.title}</h3>
                 <p>{p.description}</p>
                 <div className="tags">
@@ -27,10 +39,17 @@ export default function Projects() {
                   ))}
                 </div>
                 <div className="project-actions">
-                  {p.liveUrl && (
-                    <a className="btn btn-primary" href={p.liveUrl} target="_blank" rel="noreferrer">
-                      Live Demo
+                  {p.liveUrl ? (
+                    <a
+                      className="btn-project-primary"
+                      href={p.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Live Demo <ExternalLink size={14} />
                     </a>
+                  ) : (
+                    <span className="btn-project-disabled">In Progress</span>
                   )}
                 </div>
               </div>
