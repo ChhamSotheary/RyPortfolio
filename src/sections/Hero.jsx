@@ -54,8 +54,8 @@ export default function Hero() {
           <div className="portrait-glow" aria-hidden="true" />
           <div className="portrait-frame">
             <div className="portrait-card">
-              <div className="portrait-image">
-                <img src="/images/imagemy.png" alt="CHHAM SOTHEARY" />
+              <div className="portrait-image portrait-gradient">
+                <img src="/images/photo_2026-12-28_21-51-35.jpg" alt="CHHAM SOTHEARY" className="object-cover object-top w-full h-full" />
               </div>
               <div className="floating-badge badge-top-left">
                 <img src={techBadges[0].icon} alt={techBadges[0].name} />
