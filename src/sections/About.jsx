@@ -1,0 +1,48 @@
+import SectionHeading from '../components/SectionHeading'
+import profile from '../data/profile'
+
+const cards = [
+  { title: 'Who I Am', text: 'A student and aspiring frontend developer who enjoys learning programming and creating websites.' },
+  { title: 'What I Do', text: 'Build responsive and user-friendly web interfaces using modern frontend technologies.' },
+  { title: 'What I\u2019m Learning', text: 'Frontend development, backend fundamentals, databases, networking, and system administration.' },
+]
+
+const qualities = ['Clean Code', 'Continuous Learning', 'Team Player', 'Problem Solver']
+
+export default function About() {
+  return (
+    <section id="about" className="section">
+      <div className="container">
+        <SectionHeading
+          title="Passionate About Building for the"
+          gradientWord="Web."
+          description={profile.aboutParagraph}
+        />
+        <div className="about-grid">
+          <div className="about-cards">
+            {cards.map((c) => (
+              <div key={c.title} className="card about-card reveal">
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="profile-summary card reveal">
+            <h3>Developer Profile</h3>
+            <ul>
+              <li><span>Name</span><strong>CHHAM SOTHEARY</strong></li>
+              <li><span>Position</span><strong>Frontend Developer</strong></li>
+              <li><span>Level</span><strong>Junior</strong></li>
+              <li><span>Location</span><strong>Cambodia</strong></li>
+            </ul>
+            <div className="qualities">
+              {qualities.map((q) => (
+                <span key={q} className="quality">{q}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
