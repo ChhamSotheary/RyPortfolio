@@ -67,21 +67,23 @@ export default function TechStack() {
                   {cat.technologies.map((t) => (
                     <div key={t.name} className="tech-item">
                       <span className="tech-icon-wrap">
-                        <img
-                          src={t.icon}
-                          alt={t.name}
-                          width="16"
-                          height="16"
-                          loading="lazy"
-                          onError={(e) => {
-                            const img = e.currentTarget
-                            const fb = img.nextElementSibling
-                            img.style.display = 'none'
-                            if (fb && fb.classList.contains('tech-fallback')) {
-                              fb.style.display = 'inline-flex'
-                            }
-                          }}
-                        />
+                        {t.icon ? (
+                          <img
+                            src={t.icon}
+                            alt={t.name}
+                            width="16"
+                            height="16"
+                            loading="lazy"
+                            onError={(e) => {
+                              const img = e.currentTarget
+                              const fb = img.nextElementSibling
+                              img.style.display = 'none'
+                              if (fb && fb.classList.contains('tech-fallback')) {
+                                fb.style.display = 'inline-flex'
+                              }
+                            }}
+                          />
+                        ) : null}
                         {monogram(t.name)}
                       </span>
                       <span>{t.name}</span>

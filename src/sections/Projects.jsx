@@ -17,7 +17,7 @@ export default function Projects() {
           {projects.map((p) => (
             <div key={p.id} className="project-card reveal">
               <div className="project-thumb">
-                <img src={p.image} alt={p.alt} loading="lazy" />
+                <img src={p.image} alt={p.alt} loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none' }} />
                 {p.status ? (
                   <>
                     <div className="project-preview-coming" aria-hidden="true" />

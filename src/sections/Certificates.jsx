@@ -39,7 +39,7 @@ export default function Certificates() {
                   onClick={() => setActive(c.id)}
                   aria-label={`View ${c.title}`}
                 >
-                  <img src={c.image} alt={c.alt} loading="lazy" />
+                  <img src={c.image} alt={c.alt} loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none' }} />
                 </button>
               </div>
               <div className="cert-body">
@@ -89,7 +89,7 @@ export default function Certificates() {
               </button>
             </div>
             <div className="cert-modal-body">
-              <img src={selected.image} alt={selected.alt} />
+              <img src={selected.image} alt={selected.alt} onError={(e) => { e.currentTarget.style.display = 'none' }} />
             </div>
             {selected.credentialUrl && selected.credentialUrl.startsWith('http') && (
               <div className="cert-modal-footer">
