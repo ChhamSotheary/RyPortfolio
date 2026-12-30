@@ -1,10 +1,12 @@
 import SectionHeading from '../components/SectionHeading'
 import education from '../data/education'
+import '../styles/education.css'
 
 export default function Education() {
   return (
-    <section id="education" className="section">
-      <div className="container">
+    <section id="education" className="education-page section">
+      <div className="container section-grid">
+        <div className="section-glow" aria-hidden="true" />
         <SectionHeading
           eyebrow="MY JOURNEY"
           title="Education"
@@ -14,12 +16,21 @@ export default function Education() {
           {education.map((e) => (
             <div key={e.id} className={`timeline-item reveal ${e.current ? 'current' : ''}`}>
               <div className="timeline-marker" />
-              <div className="timeline-content card">
-                <span className="timeline-period">{e.period}</span>
-                <h3>{e.institution}</h3>
-                <p className="timeline-level">{e.level}{e.program ? ` \u2014 ${e.program}` : ''}</p>
+              <div className="timeline-content">
+                <div className="card-header">
+                  <h3>{e.institution}</h3>
+                  <span className="period-pill">{e.period}</span>
+                </div>
+                <p className="timeline-level">
+                  {e.level}{e.program ? ` — ${e.program}` : ''}
+                </p>
                 <p>{e.description}</p>
-                {e.status && <span className="status-badge">{e.status}</span>}
+                {e.status && (
+                  <span className="status-badge">
+                    <span className="status-dot" aria-hidden="true" />
+                    {e.status}
+                  </span>
+                )}
               </div>
             </div>
           ))}
