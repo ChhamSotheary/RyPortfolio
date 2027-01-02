@@ -44,7 +44,12 @@ export default function Navbar() {
         <button className="btn btn-primary nav-cta" onClick={() => go('contact')}>
           Let's Talk
         </button>
-        <button className="menu-toggle" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu">
+        <button
+          className="menu-toggle"
+          onClick={() => setOpen((v) => !v)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+        >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>

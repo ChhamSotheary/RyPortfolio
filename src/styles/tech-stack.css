@@ -3,7 +3,7 @@
 
 .tech-stack-page {
   position: relative;
-  background: var(--bg);
+  background: transparent;
 }
 
 .tech-stack-page .section-glow {

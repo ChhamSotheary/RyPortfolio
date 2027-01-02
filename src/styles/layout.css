@@ -1,11 +1,11 @@
-/* Section backgrounds — alternating sequence */
-#home { background: var(--bg); }
-#about { background: var(--bg2); }
-#skills { background: var(--bg); }
-#projects { background: var(--bg2); }
-#education { background: var(--bg); }
-#certificates { background: var(--bg2); }
-#contact { background: var(--bg2); }
+/* Section backgrounds — transparent so the root smoke/ghost layers show through */
+#home { background: transparent; }
+#about { background: transparent; }
+#skills { background: transparent; }
+#projects { background: transparent; }
+#education { background: transparent; }
+#certificates { background: transparent; }
+#contact { background: transparent; }
 
 /* Hero */
 .hero {
@@ -276,21 +276,6 @@
 .modal-content img { max-width: 100%; max-height: 75vh; display: block; }
 .modal-close { position: absolute; top: -10px; right: -10px; background: var(--card); border: 1px solid var(--border); color: var(--text); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; line-height: 1; }
 
-/* Contact */
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-.contact-methods { display: flex; flex-direction: column; gap: 12px; }
-.contact-method { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--text); font-size: 0.9rem; transition: border-color 0.2s var(--ease); }
-.contact-method strong { color: var(--text); font-size: 0.9rem; }
-.contact-method span { color: var(--muted); font-size: 0.85rem; word-break: break-all; }
-.contact-method:hover { border-color: var(--blue); }
-.contact-form { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 18px; }
-.field { display: flex; flex-direction: column; gap: 7px; }
-.field label { font-size: 0.82rem; font-weight: 600; color: var(--text); letter-spacing: 0.04em; text-transform: uppercase; }
-.field input, .field textarea { background: var(--elev); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; font-family: inherit; }
-.field input:focus, .field textarea:focus { outline: none; border-color: var(--blue); }
-.err { color: #f87171; font-size: 0.75rem; margin-top: 4px; }
-.success { color: var(--blue); font-size: 0.85rem; font-weight: 600; }
-
 /* Footer */
 .footer { background: var(--bg); border-top: 1px solid var(--border); padding: 60px 0 30px; margin-top: 0; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; align-items: start; }
@@ -307,7 +292,7 @@
 /* Responsive */
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; gap: 32px; }
-  .about-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+  .about-grid, .footer-grid { grid-template-columns: 1fr; }
   .about-cards, .skills-grid, .projects-grid { grid-template-columns: 1fr; }
   .cert-grid { grid-template-columns: repeat(2, 1fr); }
   .portrait-card img { height: 320px; }
@@ -324,7 +309,6 @@
   .snippet-card { max-width: 240px; margin-left: 0; margin-top: -12px; padding: 14px; }
   .cert-grid { grid-template-columns: 1fr; }
   .about-grid { grid-template-columns: 1fr; }
-  .contact-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .hero-buttons { flex-direction: column; }
   .project-image { height: 160px; }

@@ -1,4 +1,7 @@
+import { useRef } from 'react'
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion'
 import { Mail, MapPin, ArrowRight } from 'lucide-react'
+import GhostText from '../components/GhostText'
 import profile from '../data/profile'
 import '../styles/hero.css'
 
@@ -15,10 +18,123 @@ const codeTokens = `\
   <span class="id">learning</span><span class="punc">:</span> <span class="bool">true</span>
 <span class="punc">};</span>`
 
+function PortraitHero() {
+  const reduceMotion = useReducedMotion()
+  const ref = useRef(null)
+
+  // Pointer-driven tilt (clamped to +/-4deg), smoothed with springs.
+  const rx = useMotionValue(0)
+  const ry = useMotionValue(0)
+  const springRx = useSpring(rx, { stiffness: 120, damping: 20, mass: 0.6 })
+  const springRy = useSpring(ry, { stiffness: 120, damping: 20, mass: 0.6 })
+
+  // Parallax for the code card: slightly opposite to the portrait tilt.
+  const codeX = useTransform(springRy, (v) => -v * 0.5)
+  const codeY = useTransform(springRx, (v) => -v * 0.5)
+
+  function handleMove(event) {
+    if (reduceMotion) return
+    const el = ref.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    const px = (event.clientX - rect.left) / rect.width - 0.5
+    const py = (event.clientY - rect.top) / rect.height - 0.5
+    ry.set(px * 8)
+    rx.set(py * 8)
+  }
+
+  function handleLeave() {
+    rx.set(0)
+    ry.set(0)
+  }
+
+  // Idle float (GPU transform/opacity only); skipped under reduced motion.
+  const floatAnim = reduceMotion
+    ? {}
+    : {
+        y: [-4, 4, -4],
+        transition: { duration: 6, ease: 'easeInOut', repeat: Infinity },
+      }
+
+  // Ring pulse: scale only, skipped under reduced motion.
+  const ringAnim = reduceMotion
+    ? {}
+    : {
+        scale: [1, 1.03, 1],
+        transition: { duration: 7, ease: 'easeInOut', repeat: Infinity },
+      }
+
+  // Badge float: out of phase per badge; skipped under reduced motion.
+  const badgeAnim = (phase) =>
+    reduceMotion
+      ? {}
+      : {
+          y: [-3, 3, -3],
+          transition: { duration: 5 + phase, ease: 'easeInOut', repeat: Infinity, delay: phase },
+        }
+
+  return (
+    <div
+      ref={ref}
+      className="portrait-3d"
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+    >
+      <motion.div
+        className="portrait-ring"
+        aria-hidden="true"
+        animate={ringAnim}
+      />
+      <div className="portrait-glow" aria-hidden="true" />
+
+      <motion.div
+        className="portrait-tilt"
+        style={{ rotateX: springRx, rotateY: springRy }}
+      >
+        <motion.div
+          className="portrait-float"
+          animate={floatAnim}
+        >
+          <div className="portrait-card">
+            <img src="/images/imageprofile.png" alt="CHHAM SOTHEARY" className="relative z-10 w-full h-full object-cover object-top opacity-100 visible" />
+            <motion.div className="floating-badge badge-top-left" animate={badgeAnim(0)}>
+              <img src={techBadges[0].icon} alt={techBadges[0].name} width="16" height="16" onError={(e) => { e.currentTarget.style.display = 'none' }} />
+              <span>{techBadges[0].name}</span>
+            </motion.div>
+            <motion.div className="floating-badge badge-mid-right" animate={badgeAnim(1)}>
+              <img src={techBadges[1].icon} alt={techBadges[1].name} width="16" height="16" onError={(e) => { e.currentTarget.style.display = 'none' }} />
+              <span>{techBadges[1].name}</span>
+            </motion.div>
+            <motion.div className="floating-badge badge-bottom-left" animate={badgeAnim(2)}>
+              <img src={techBadges[2].icon} alt={techBadges[2].name} width="16" height="16" onError={(e) => { e.currentTarget.style.display = 'none' }} />
+              <span>{techBadges[2].name}</span>
+            </motion.div>
+          </div>
+        </motion.div>
+      </motion.div>
+
+      <motion.div
+        className="code-window"
+        style={{ x: codeX, y: codeY }}
+      >
+        <div className="window-header">
+          <div className="window-dots">
+            <span className="dot dot-red" aria-hidden="true"></span>
+            <span className="dot dot-yellow" aria-hidden="true"></span>
+            <span className="dot dot-green" aria-hidden="true"></span>
+          </div>
+        </div>
+        <pre className="code-snippet" dangerouslySetInnerHTML={{ __html: codeTokens }} />
+      </motion.div>
+    </div>
+  )
+}
+
 export default function Hero() {
   return (
     <section id="home" className="hero-section section">
       <div className="hero-container">
+        <GhostText word="HELLO" />
         <div className="hero-grid">
           <div className="hero-left reveal">
             <div className="availability-badge">
@@ -53,34 +169,7 @@ export default function Hero() {
             </div>
           </div>
           <div className="hero-right reveal">
-            <div className="portrait-glow" aria-hidden="true" />
-            <div className="portrait-frame">
-              <div className="portrait-card">
-                <img src="/images/imageprofile.png" alt="CHHAM SOTHEARY" className="relative z-10 w-full h-full object-cover object-top opacity-100 visible" />
-                <div className="floating-badge badge-top-left">
-                  <img src={techBadges[0].icon} alt={techBadges[0].name} />
-                  <span>{techBadges[0].name}</span>
-                </div>
-                <div className="floating-badge badge-mid-right">
-                  <img src={techBadges[1].icon} alt={techBadges[1].name} />
-                  <span>{techBadges[1].name}</span>
-                </div>
-                <div className="floating-badge badge-bottom-left">
-                  <img src={techBadges[2].icon} alt={techBadges[2].name} />
-                  <span>{techBadges[2].name}</span>
-                </div>
-              </div>
-              <div className="code-window">
-                <div className="window-header">
-                  <div className="window-dots">
-                    <span className="dot dot-red" aria-hidden="true"></span>
-                    <span className="dot dot-yellow" aria-hidden="true"></span>
-                    <span className="dot dot-green" aria-hidden="true"></span>
-                  </div>
-                </div>
-                <pre className="code-snippet" dangerouslySetInnerHTML={{ __html: codeTokens }} />
-              </div>
-            </div>
+            <PortraitHero />
           </div>
         </div>
       </div>

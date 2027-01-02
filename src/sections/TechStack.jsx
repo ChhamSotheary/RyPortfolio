@@ -1,4 +1,5 @@
 import SectionHeading from '../components/SectionHeading'
+import GhostText from '../components/GhostText'
 import techCategories from '../data/skills'
 import '../styles/tech-stack.css'
 
@@ -42,6 +43,7 @@ export default function TechStack() {
   return (
     <section id="skills" className="tech-stack-page section">
       <div className="container section-grid">
+        <GhostText word="TECH" />
         <div className="section-glow" aria-hidden="true" />
         <SectionHeading
           eyebrow="TOOLS & TECHNOLOGIES"

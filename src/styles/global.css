@@ -52,7 +52,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: #090b16;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 15px;
@@ -140,6 +140,131 @@ button {
   transition: transform 0.2s ease;
 }
 
+/* ===== Interactive cursor-reactive smoke background (root, fixed) ===== */
+.smoke-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background: #090b16;
+}
+
+.smoke-follow {
+  position: absolute;
+  inset: -20%;
+  will-change: transform;
+}
+
+.smoke-cloud {
+  position: absolute;
+  left: var(--cloud-x);
+  top: var(--cloud-y);
+  width: var(--cloud-size);
+  height: var(--cloud-size);
+  margin-left: calc(var(--cloud-size) / -2);
+  margin-top: calc(var(--cloud-size) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cloud-color) 0%, transparent 68%);
+  filter: blur(58px);
+  transform: scale(var(--cloud-scale, 1));
+  opacity: 0.9;
+  mix-blend-mode: screen;
+}
+
+.smoke-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+  pointer-events: none;
+}
+
+/* ===== WebGL cinematic smoke background (fullscreen canvas) ===== */
+.webgl-smoke {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: #090b16;
+}
+
+/* ===== Decorative outline typography background layer ===== */
+/* Oversized outline word behind content (transparent fill, thin stroke).
+   Purely decorative: no pointer interaction, sits above the WebGL smoke and
+   below all section content. Extends past the viewport edges. */
+.outline-type-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.outline-type-word {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  /* Oversized; extends past viewport edges on both axes via negative margins. */
+  font-size: clamp(3.5rem, 17vw, 18rem);
+  line-height: 0.8;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* Transparent fill with a subtle outline stroke. */
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(148, 163, 184, 0.1);
+  text-stroke: 1px rgba(148, 163, 184, 0.1);
+  /* Nudge past the edges for the editorial look. */
+  margin: 0 -0.06em;
+  /* Cinematic muted green/cyan tint preference on the stroke via a second pass. */
+  text-shadow:
+    0 0 24px rgba(45, 212, 191, 0.06),
+    0 0 60px rgba(56, 189, 248, 0.05);
+}
+
+@media (max-width: 640px) {
+  .outline-type-word {
+    font-size: clamp(3rem, 19vw, 12rem);
+    letter-spacing: 0.02em;
+    -webkit-text-stroke: 0.75px rgba(148, 163, 184, 0.14);
+  }
+}
+
+/* ===== Oversized ghost watermark text ===== */
+/* EMERGENCY RESTORE: ghost watermark overlay is disabled so it can never sit
+   above section content. Re-enable by removing this display:none. */
+.ghost-text {
+  display: none;
+}
+
+.ghost-text-word {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(4rem, 18vw, 16rem);
+  line-height: 0.8;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(99, 102, 241, 0.06);
+  text-shadow: 0 0 80px rgba(139, 92, 246, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smoke-follow,
+  .ghost-text {
+    will-change: auto;
+  }
+}
+
 .skip-link:focus {
   transform: translateY(0);
 }
@@ -165,6 +290,33 @@ button {
 }
 @media (max-width: 640px) {
   .container { padding: 0 20px; }
+}
+
+/* ===== Layering for ghost watermark behind section content (smoke is z:-10) ===== */
+#main-content .container {
+  position: relative;
+}
+
+#main-content .container > *:not(.ghost-text):not(.section-glow) {
+  position: relative;
+  z-index: 1;
+}
+
+#main-content .ghost-text {
+  z-index: 0;
+}
+
+#main-content .hero-container {
+  position: relative;
+}
+
+#main-content .hero-container > *:not(.ghost-text) {
+  position: relative;
+  z-index: 1;
+}
+
+#main-content .hero-container .ghost-text {
+  z-index: 0;
 }
 
 .eyebrow {
@@ -237,14 +389,16 @@ button {
 }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(22px);
+  /* Content is visible by default so scroll-reveal can never leave it stuck at
+     opacity: 0. The optional .is-visible state is a no-op passthrough. */
+  opacity: 1;
+  transform: none;
   transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

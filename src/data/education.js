@@ -1,7 +1,7 @@
 export const education = [
   {
     id: 'primary',
-    period: '2019\u20132020',
+    period: '2019–2020',
     level: 'Primary Education',
     institution: 'Ros Santipheap Buddhist Primary School',
     description:
@@ -9,7 +9,7 @@ export const education = [
   },
   {
     id: 'lower-secondary',
-    period: '2020\u20132023',
+    period: '2020–2023',
     level: 'Lower Secondary Education',
     institution: 'Svay Rieng Buddhist Lower Secondary School',
     description:
@@ -25,7 +25,7 @@ export const education = [
   },
   {
     id: 'bac-ii',
-    period: '2023\u20132024',
+    period: '2023–2024',
     level: 'Upper Secondary Education Diploma',
     institution: 'Chea Sim Santhormok High School',
     description:
@@ -33,7 +33,7 @@ export const education = [
   },
   {
     id: 'norton',
-    period: '2024\u20132027',
+    period: '2024–2028',
     level: 'University',
     institution: 'Norton University',
     program: "Bachelor's Degree in Computer Science",
@@ -41,6 +41,8 @@ export const education = [
       "Currently pursuing a Bachelor's Degree in Computer Science at Norton University, developing foundational knowledge in programming, web development, databases, networking, and system administration.",
     status: 'Currently Studying',
     current: true,
+    viewDetails:
+      'Core coursework includes programming fundamentals, data structures, web development, databases, networking, and system administration. Currently building on this foundation toward a Bachelor’s Degree in Computer Science.',
   },
 ]
 export default education

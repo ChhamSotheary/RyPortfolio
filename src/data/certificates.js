@@ -30,14 +30,25 @@ export const certificates = [
     image: '/images/certificates/spel-certificate.jpg',
     alt: 'Special Premier English Laboratory certificate from Pa\u00f1\u00f1asastra University of Cambodia',
   },
-  {
+{
     id: 'ieap',
     category: 'English',
     title: 'Intensive English Academic Program (IEAP)',
-    organization: 'Pa\u00f1\u00f1asastra University of Cambodia',
+    organization: 'Paññasastra University of Cambodia',
     date: '9 September 2025',
     image: '/images/certificates/intensive-english-diploma.jpg',
-    alt: 'Intensive English Academic Program certificate from Pa\u00f1\u00f1asastra University of Cambodia',
+    alt: 'Intensive English Academic Program certificate from Paññasastra University of Cambodia',
+  },
+  {
+    id: 'one-million-prompters',
+    category: 'Programming',
+    title: '1 Million Prompters',
+    organization: 'Certificate of Completion — Chham Sotheary',
+    date: '2027',
+    image: '/images/certificates/chham-sotheary-certificate.pdf',
+    alt: '1 Million Prompters Certificate of Completion for Chham Sotheary (PDF)',
+    isPdf: true,
+    credentialUrl: '/images/certificates/chham-sotheary-certificate.pdf',
   },
 ]
 export default certificates

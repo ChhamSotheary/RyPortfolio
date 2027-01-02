@@ -1,144 +1,487 @@
-/* ===== About Section — Scoped Styles ===== */
-/* All styles are scoped to .about-section and do not leak to other pages. */
+/* ============================================================
+   About — Premium Holographic Developer Profile (scoped)
+   Only styles under .about-section / .about-container / .holo-* etc.
+   Never leaks to other sections. Colors: #030817 bg, #071329 navy,
+   #0B1730 panel, #00D9FF cyan, #168BFF blue, #963BFF purple,
+   #F4F7FF white, #A8B9D4 muted.
+   ============================================================ */
 
-.about-section .section-desc {
-  max-width: 64ch;
-  line-height: 1.65;
-  color: var(--muted);
-  font-size: 0.95rem;
-  margin-top: 12px;
+.about-section {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 90% at 15% 0%, rgba(22, 139, 255, 0.10), transparent 55%),
+    radial-gradient(100% 80% at 95% 100%, rgba(150, 59, 255, 0.14), transparent 60%),
+    radial-gradient(80% 60% at 50% 40%, rgba(3, 8, 23, 0.4), transparent 70%),
+    linear-gradient(180deg, #071329 0%, #030817 45%, #071329 100%);
 }
 
-.about-section .about-grid {
-  margin-top: 52px;
+.about-section::before {
+  /* fine technical grid */
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at 60% 40%, black 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 60% 40%, black 20%, transparent 70%);
+}
+
+/* ghost watermark (reuses global .ghost-text) sits behind everything */
+.about-section .ghost-text { z-index: 0; }
+
+.about-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 96px 24px 96px;
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 28px;
-  align-items: start;
+  grid-template-columns: 1fr;
+  gap: 40px;
 }
 
-.about-section .about-cards {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+@media (min-width: 1024px) {
+  .about-container {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .about-left { grid-column: span 6; }
+  .about-right { grid-column: span 6; }
 }
 
-.about-section .about-card {
-  background: linear-gradient(180deg, var(--card), var(--elev));
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 24px;
+/* ===== LEFT COLUMN ===== */
+.about-left {
   display: flex;
   flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.about-eyebrow-wrap {
+  display: flex;
+  align-items: center;
   gap: 10px;
-  height: 100%;
-  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+.about-eyebrow { color: #a8b9d4; }
+.about-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00d9ff;
+  box-shadow: 0 0 10px 2px rgba(0, 217, 255, 0.7);
+}
+.about-eyebrow-period { color: #a8b9d4; }
+
+.about-heading {
+  margin: 8px 0 0;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #f4f7ff;
+}
+.about-heading-gradient {
+  background: linear-gradient(90deg, #00d9ff, #168bff 45%, #963bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(22, 139, 255, 0.4));
 }
 
-.about-section .about-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--blue);
-}
-
-.about-section .about-card h3 {
-  font-size: 1.1rem;
-  color: var(--text);
+.about-intro {
   margin: 0;
-  letter-spacing: -0.01em;
+  max-width: 52ch;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #a8b9d4;
 }
 
-.about-section .about-card p {
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  margin: 0;
-}
-
-/* Developer Profile summary panel */
-.about-section .profile-summary {
-  background: var(--card);
-  border: 1px solid var(--purple);
-  border-radius: 20px;
-  padding: 26px;
-  box-shadow: var(--shadow);
+/* ===== Numbered editorial rows ===== */
+.about-rows {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  height: 100%;
-}
-
-.about-section .profile-summary h3 {
-  font-size: 1.15rem;
-  color: var(--text);
-  margin: 0 0 4px;
-}
-
-.about-section .profile-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin: 0 0 16px;
-  padding: 0;
-  list-style: none;
-}
-
-.about-section .profile-list li {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  padding: 10px 0;
-  color: var(--text);
-  font-size: 0.9rem;
-}
-
-.about-section .profile-list li:last-child {
-  border-bottom: none;
-}
-
-.about-section .profile-list li span {
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.about-section .profile-list li strong {
-  color: var(--text);
-}
-
-/* Capability pill badges */
-.about-section .qualities {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
   margin-top: 4px;
 }
 
-.about-section .quality-badge {
+.about-row {
+  position: relative;
+  padding: 18px 0 18px 2px;
+  transition: background 0.3s ease;
+}
+.about-row:hover {
+  background: linear-gradient(90deg, rgba(0, 217, 255, 0.08), transparent 65%);
+}
+
+.about-row-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.about-row-number {
+  font-family: var(--font-mono);
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #00d9ff;
+  text-shadow: 0 0 22px rgba(0, 217, 255, 0.6);
+}
+
+.about-row-icon {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  color: #00d9ff;
+  background: rgba(0, 217, 255, 0.10);
+  border: 1px solid rgba(0, 217, 255, 0.32);
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+.about-row:hover .about-row-icon {
+  color: #04121f;
+  background: #00d9ff;
+  box-shadow: 0 0 26px rgba(0, 217, 255, 0.65);
+}
+
+.about-row-label {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+.about-row-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f4f7ff;
+}
+
+.about-row-text {
+  margin: 6px 0 0;
+  max-width: 60ch;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #a8b9d4;
+}
+
+/* thin vertical illuminated divider on the left of each row */
+.about-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, transparent, rgba(0, 217, 255, 0.9), transparent);
+  opacity: 0.5;
+  transition: opacity 0.3s ease, box-shadow 0.3s ease;
+}
+.about-row:hover::before {
+  opacity: 1;
+  box-shadow: 0 0 16px rgba(0, 217, 255, 0.8);
+}
+
+/* thin horizontal separator */
+.about-row-divider {
+  height: 1px;
+  margin-top: 16px;
+  background: linear-gradient(90deg, rgba(0, 217, 255, 0.35), rgba(150, 59, 255, 0.2), transparent);
+}
+
+/* ===== RIGHT: holographic stage ===== */
+.about-right {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.holo-stage {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1 / 1;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  touch-action: pan-y;
+}
+
+.holo-orb {
+  position: absolute;
+  inset: 8% 4%;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+}
+.holo-orb--back {
+  background: radial-gradient(circle, rgba(150, 59, 255, 0.28), transparent 65%);
+}
+
+/* orbital rings — single subtle vertical hologram ring */
+.holo-rings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.holo-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: rgba(0, 217, 255, 0.5);
+  transform-style: preserve-3d;
+}
+.holo-ring--v1 {
+  width: 92%;
+  height: 120%;
+  margin: -60% 0 0 -46%;
+  border-width: 1.5px;
+  border-color: rgba(0, 217, 255, 0.45);
+  transform: rotateX(72deg);
+  animation: holo-spin-x 26s linear infinite;
+  box-shadow: 0 0 18px rgba(0, 217, 255, 0.25);
+}
+
+@keyframes holo-spin-x { to { transform: rotateX(72deg) rotateY(360deg); } }
+
+/* pedestal — single subtle glowing ring beneath the frame */
+.holo-platform {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  width: 74%;
+  height: 16%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.holo-platform-ring--1 {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 217, 255, 0.55);
+  box-shadow: 0 0 26px rgba(0, 217, 255, 0.45), inset 0 0 18px rgba(150, 59, 255, 0.35);
+  animation: holo-platform-pulse 4s ease-in-out infinite;
+}
+@keyframes holo-platform-pulse {
+  0%, 100% { opacity: 0.75; box-shadow: 0 0 22px rgba(0, 217, 255, 0.4), inset 0 0 16px rgba(150, 59, 255, 0.3); }
+  50% { opacity: 1; box-shadow: 0 0 38px rgba(0, 217, 255, 0.65), inset 0 0 24px rgba(150, 59, 255, 0.45); }
+}
+
+/* portrait — single clean glass frame */
+.holo-portrait-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 66%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  padding: 4px;
+  border-radius: 1rem; /* rounded-3xl */
+  background: #0b1022;
+  border: 1px solid rgba(129, 140, 248, 0.55); /* indigo/violet hairline */
+  box-shadow:
+    0 0 0 1px rgba(150, 59, 255, 0.25),
+    0 30px 70px -30px rgba(0, 217, 255, 0.55),
+    0 0 60px -24px rgba(150, 59, 255, 0.55),
+    inset 0 2px 12px rgba(255, 255, 255, 0.06),
+    inset 0 -18px 40px rgba(0, 0, 0, 0.55); /* inner vignette */
+  z-index: 3;
+}
+.holo-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 1rem;
+  background: #0b1022;
+  filter: saturate(1.05) contrast(1.02);
+}
+.holo-portrait-shine {
+  position: absolute;
+  inset: 4px;
+  border-radius: 1rem;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.16) 0%, transparent 35%),
+    linear-gradient(300deg, rgba(150, 59, 255, 0.14) 0%, transparent 50%);
+  mix-blend-mode: screen;
+}
+
+/* ONLINE pill — top edge of the avatar frame */
+.holo-pill--online {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(139, 92, 246, 0.35);
-  background: rgba(139, 92, 246, 0.08);
-  color: var(--text);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  background: rgba(7, 19, 41, 0.82);
+  border: 1px solid rgba(34, 197, 94, 0.55);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.9), 0 0 18px -6px rgba(34, 197, 94, 0.55);
+  white-space: nowrap;
+}
+.holo-pill-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #bbf7d0;
 }
 
-/* Responsive */
-@media (max-width: 900px) {
-  .about-section .about-grid {
-    grid-template-columns: 1fr;
-    margin-top: 40px;
-  }
+/* left callout — name / location with a thin hairline pointer */
+.holo-callout {
+  position: absolute;
+  left: 0%;
+  top: 22%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(7, 19, 41, 0.82);
+  border: 1px solid rgba(0, 217, 255, 0.35);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.9);
+  max-width: 210px;
+}
+.holo-callout-name {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+.holo-callout-loc {
+  font-size: 0.9rem;
+  color: #f4f7ff;
+}
+.holo-callout-pointer {
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translateY(-50%) rotate(45deg);
+  background: rgba(7, 19, 41, 0.9);
+  border-right: 1px solid rgba(0, 217, 255, 0.35);
+  border-bottom: 1px solid rgba(0, 217, 255, 0.35);
 }
 
+/* bottom-right compact TECHNOLOGIES card */
+.holo-tech-card {
+  position: absolute;
+  right: 0%;
+  bottom: 10%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(7, 19, 41, 0.82);
+  border: 1px solid rgba(0, 217, 255, 0.35);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.9);
+}
+.holo-tech-card-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+.holo-tech-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.holo-tech-item {
+  font-size: 0.82rem;
+  color: #f4f7ff;
+}
+
+.holo-status-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px 2px rgba(34, 197, 94, 0.8);
+  animation: holo-pulse-dot 2s ease-in-out infinite;
+}
+@keyframes holo-pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes holo-float-y {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+
+/* gentle idle float on the showcase (child wrapper so pointer tilt on .holo-stage stays independent) */
+.holo-float {
+  animation: holo-idle-float 5s ease-in-out infinite;
+}
+@keyframes holo-idle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* reduce expensive layers on smaller screens */
 @media (max-width: 640px) {
-  .about-section .about-card {
-    padding: 20px;
+  .about-container { padding: 64px 20px 72px; }
+  .holo-stage { max-width: 340px; }
+  .holo-callout { left: -2%; top: 18%; }
+  .holo-tech-card { right: -4%; bottom: 8%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-ring,
+  .holo-platform-ring--1,
+  .holo-status-dot,
+  .holo-float {
+    animation: none !important;
   }
-  .about-section .profile-summary {
-    padding: 22px;
+  .holo-stage,
+  .holo-callout,
+  .holo-tech-card {
+    transform: none !important;
   }
 }

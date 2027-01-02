@@ -2,7 +2,7 @@
 
 .certificates-page {
   position: relative;
-  background: var(--bg);
+  background: transparent;
 }
 
 /* Section header: count pill next to heading */
@@ -121,6 +121,65 @@
   display: block;
   border-radius: 8px;
   background: var(--elev);
+}
+
+/* PDF tile (clean placeholder — no browser PDF viewer toolbar) */
+.certificates-page .cert-pdf-tile {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(99, 102, 241, 0.22), transparent 60%),
+    linear-gradient(135deg, #1b1140, #0d1324 55%, #0b1020);
+}
+
+/* Diagonal indigo sheen sweep on hover (prefers-reduced-motion safe) */
+.certificates-page .cert-sheensweep {
+  position: absolute;
+  top: -60%;
+  left: -80%;
+  width: 60%;
+  height: 220%;
+  transform: rotate(18deg) translateX(-120%);
+  background: linear-gradient(90deg, transparent, rgba(129, 140, 248, 0.28), rgba(167, 139, 250, 0.32), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  z-index: 3;
+}
+
+.certificates-page .cert-card:hover .cert-sheensweep {
+  opacity: 1;
+  animation: cert-sheen 0.9s ease-out;
+}
+
+@keyframes cert-sheen {
+  0% { transform: rotate(18deg) translateX(-120%); }
+  100% { transform: rotate(18deg) translateX(320%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certificates-page .cert-sheensweep {
+    display: none;
+  }
+}
+
+/* Clean PDF preview in the modal (no browser viewer toolbar) */
+.certificates-page .cert-pdf-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 2.5rem 1.5rem;
+  width: 100%;
+  text-align: center;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 15%, rgba(139, 92, 246, 0.18), transparent 65%),
+    linear-gradient(180deg, #0d1324, #0b1020);
+  border: 1px solid rgba(129, 140, 248, 0.25);
+}
+
+.certificates-page .cert-pdf-preview .btn {
+  margin-top: 6px;
 }
 
 /* Body */
@@ -320,5 +379,5 @@
 /* Mobile */
 @media (max-width: 640px) {
   .certificates-page .cert-modal-header { padding: 0.875rem 1rem; }
-  .certificates-page .cert-modal-close { width: 32px; height: 32px; font-size: 1.125rem; }
+  .certificates-page .cert-modal-close { width: 40px; height: 40px; font-size: 1.125rem; }
 }

@@ -1,0 +1,533 @@
+/* ============================================================
+   About — 3D Holographic Developer Profile (scoped)
+   Strictly scoped to .about-holo-section / .about-holo-stage / .about-* .
+   Palette: #090B16 base, cyan #38bdf8, indigo #6366f1, purple #c084fc,
+   glass rgba(9,18,38,0.78), cyan border rgba(56,189,248,0.38).
+   ============================================================ */
+
+/* ---- Section backdrop (scoped, isolated, no horizontal overflow) ---- */
+.about-holo-section {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: #090b16;
+}
+.about-holo-section::before {
+  /* faint technical grid with top/bottom fade mask */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+}
+.about-holo-section::after {
+  /* ambient cyan/purple radial glows */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 45% at 12% 12%, rgba(56, 189, 248, 0.16), transparent 70%),
+    radial-gradient(45% 45% at 92% 88%, rgba(192, 132, 252, 0.16), transparent 70%),
+    radial-gradient(60% 50% at 50% 50%, rgba(99, 102, 241, 0.10), transparent 70%);
+}
+
+.about-holo-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- 3D stage + parallax ---- */
+.about-holo-stage {
+  position: relative;
+  width: 100%;
+  perspective: 1200px;
+  perspective-origin: 50% 45%;
+  will-change: transform;
+}
+
+.about-holo-rig {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--my, 0) * -7deg)) rotateY(calc(var(--mx, 0) * 11deg));
+  transition: transform 0.2s linear;
+  will-change: transform;
+}
+
+.about-holo-ambient {
+  position: absolute;
+  inset: 6% 2%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.22), transparent 65%);
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+/* ---- Orbital rings ---- */
+.about-holo-rings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.about-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border-style: solid;
+  transform-style: preserve-3d;
+}
+/* large vertical conic-gradient ring (slow clockwise, cyan & purple) */
+.about-ring--vertical {
+  width: 96%;
+  height: 124%;
+  margin: -62% 0 0 -48%;
+  border-width: 1.5px;
+  border-color: transparent;
+  background: conic-gradient(from 0deg, transparent 0 32%, rgba(56, 189, 248, 0.75) 46%, rgba(192, 132, 252, 0.7) 58%, transparent 72%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), black calc(100% - 1.4px));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), black calc(100% - 1.4px));
+  transform: rotateX(74deg);
+  animation: about-spin-clockwise 30s linear infinite;
+}
+/* outer thin concentric ring (subtle purple) */
+.about-ring--outer {
+  width: 112%;
+  height: 112%;
+  margin: -56% 0 0 -56%;
+  border-width: 1px;
+  border-color: rgba(192, 132, 252, 0.45);
+  transform: rotateX(80deg);
+  animation: about-spin-counter 40s linear infinite;
+}
+/* tilted horizontal elliptical orbital ring (counter-clockwise) */
+.about-ring--ellipse {
+  width: 124%;
+  height: 84%;
+  margin: -42% 0 0 -62%;
+  border-width: 1.5px;
+  border-color: rgba(56, 189, 248, 0.55);
+  border-radius: 50%;
+  transform: rotateX(72deg) rotateY(-14deg);
+  animation: about-spin-counter-ellipse 26s linear infinite;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+}
+
+@keyframes about-spin-clockwise {
+  to { transform: rotateX(74deg) rotateZ(360deg); }
+}
+@keyframes about-spin-counter {
+  to { transform: rotateX(80deg) rotateZ(-360deg); }
+}
+@keyframes about-spin-counter-ellipse {
+  to { transform: rotateX(72deg) rotateY(-14deg) rotateZ(-360deg); }
+}
+
+/* ---- Projection platform ---- */
+.about-holo-platform {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  width: 86%;
+  height: 22%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.about-platform-base {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 92%;
+  height: 62%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.28), transparent 70%);
+  filter: blur(6px);
+}
+.about-platform-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border-style: solid;
+  transform: translate(-50%, -50%);
+}
+.about-platform-ring--1 {
+  width: 92%;
+  height: 92%;
+  border-width: 1.5px;
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+}
+.about-platform-ring--2 {
+  width: 118%;
+  height: 118%;
+  border-width: 1px;
+  border-color: rgba(192, 132, 252, 0.5);
+  animation: about-platform-pulse 4s ease-in-out infinite;
+}
+@keyframes about-platform-pulse {
+  0%, 100% { opacity: 0.7; box-shadow: 0 0 20px rgba(192, 132, 252, 0.35); }
+  50% { opacity: 1; box-shadow: 0 0 34px rgba(192, 132, 252, 0.6); }
+}
+.about-platform-beam {
+  position: absolute;
+  left: 50%;
+  top: -90%;
+  width: 2px;
+  height: 200%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.85), rgba(192, 132, 252, 0.6), transparent);
+  filter: blur(1px);
+  opacity: 0.75;
+  animation: about-beam-float 5s ease-in-out infinite alternate;
+}
+@keyframes about-beam-float {
+  from { opacity: 0.5; transform: translateX(-50%) scaleY(0.97); }
+  to { opacity: 0.9; transform: translateX(-50%) scaleY(1.03); }
+}
+
+/* ---- Portrait frame ---- */
+.about-portrait-frame {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 66%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 1rem;
+  padding: 4px;
+  background: #0b1022;
+  border: 1px solid rgba(129, 140, 248, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(192, 132, 252, 0.28),
+    0 30px 70px -30px rgba(56, 189, 248, 0.6),
+    0 0 60px -24px rgba(192, 132, 252, 0.6),
+    inset 0 2px 12px rgba(255, 255, 255, 0.07),
+    inset 0 -18px 40px rgba(0, 0, 0, 0.6);
+  z-index: 3;
+}
+.about-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 1rem;
+  background: #0b1022;
+  filter: saturate(1.05) contrast(1.02);
+  /* bottom fade mask so it emerges from the platform */
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 72%, transparent 100%);
+}
+.about-portrait-fade {
+  position: absolute;
+  inset: 4px;
+  border-radius: 1rem;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 70%, #090b16 100%);
+}
+.about-scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 20%;
+  top: -25%;
+  border-radius: 1rem;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.6), transparent);
+  mix-blend-mode: screen;
+  animation: about-scan 4.5s linear infinite;
+}
+@keyframes about-scan {
+  0% { top: -25%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 105%; opacity: 0; }
+}
+.about-portrait-shine {
+  position: absolute;
+  inset: 4px;
+  border-radius: 1rem;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.16) 0%, transparent 35%),
+    linear-gradient(300deg, rgba(192, 132, 252, 0.14) 0%, transparent 50%);
+  mix-blend-mode: screen;
+}
+
+/* ---- Floating panels (independent depths + gentle float) ---- */
+.about-panel {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(9, 18, 38, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.9);
+  animation: about-float-y 6s ease-in-out infinite alternate;
+}
+.about-panel-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+.about-panel-value {
+  font-size: 0.9rem;
+  color: #f4f7ff;
+}
+
+.about-panel--a {
+  left: 0%;
+  top: 16%;
+  animation-delay: 0s;
+}
+.about-panel--b {
+  right: 0%;
+  top: 10%;
+  align-items: flex-end;
+  animation-delay: 0.7s;
+}
+.about-panel--b .about-panel-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.about-status-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px 2px rgba(34, 197, 94, 0.8);
+  animation: about-pulse-dot 2s ease-in-out infinite;
+}
+@keyframes about-pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+/* 4-segment cyan-to-purple bar */
+.about-bar {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  height: 6px;
+}
+.about-bar-seg {
+  flex: 1;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #38bdf8, #6366f1, #c084fc);
+  opacity: 0.9;
+}
+.about-bar-seg:nth-child(2) { opacity: 0.72; }
+.about-bar-seg:nth-child(3) { opacity: 0.5; }
+.about-bar-seg:nth-child(4) { opacity: 0.3; }
+
+.about-panel--c {
+  right: 0%;
+  top: 50%;
+  width: 150px;
+  animation-delay: 1.4s;
+}
+.about-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.about-tech {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #f4f7ff;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.about-panel--d {
+  left: 0%;
+  bottom: 14%;
+  align-items: flex-start;
+  animation-delay: 2.1s;
+}
+.about-code-symbol {
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #38bdf8;
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.7);
+}
+
+@keyframes about-float-y {
+  from { transform: translateY(0); }
+  to { transform: translateY(-12px); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .about-holo-rig { max-width: 380px; }
+  .about-panel--c { width: 132px; }
+}
+@media (max-width: 640px) {
+  .about-holo-rig { max-width: 300px; }
+  .about-panel--c { display: none; }
+  .about-panel--b { right: 0; }
+  .about-panel--a { left: 0; }
+  .about-panel--d { left: 0; }
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .about-ring,
+  .about-platform-ring--2,
+  .about-platform-beam,
+  .about-scan-beam,
+  .about-panel,
+  .about-status-dot {
+    animation: none !important;
+  }
+  .about-holo-rig {
+    transform: none !important;
+  }
+}
+
+/* ---- Left editorial column (scoped) ---- */
+.about-holo-left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.about-holo-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #67e8f9;
+}
+.about-holo-eyebrow .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 10px 2px rgba(56, 189, 248, 0.7);
+}
+.about-holo-heading {
+  margin: 4px 0 0;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #f4f7ff;
+}
+.about-holo-heading .grad {
+  background: linear-gradient(90deg, #38bdf8, #6366f1 55%, #c084fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(99, 102, 241, 0.4));
+}
+.about-holo-intro {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #a8b9d4;
+}
+.about-holo-rows {
+  margin-top: 4px;
+}
+.about-holo-row {
+  position: relative;
+  transition: background 0.3s ease;
+}
+.about-holo-row:hover {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.08), transparent 70%);
+}
+/* vertical gradient divider that draws top-to-bottom on reveal */
+.about-holo-row-divider {
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, transparent, #38bdf8, #6366f1, transparent);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.about-holo-row-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: 22px;
+}
+.about-holo-row-num {
+  font-family: var(--font-mono);
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #38bdf8;
+  text-shadow: 0 0 22px rgba(56, 189, 248, 0.6);
+}
+.about-holo-row-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.10);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+.about-holo-row:hover .about-holo-row-icon {
+  color: #04121f;
+  background: #38bdf8;
+  box-shadow: 0 0 26px rgba(56, 189, 248, 0.6);
+}
+.about-holo-row-label {
+  margin: 14px 0 4px 22px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+.about-holo-row-title {
+  margin: 0 0 4px 22px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f4f7ff;
+}
+.about-holo-row-text {
+  margin: 0 0 0 22px;
+  max-width: 60ch;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #a8b9d4;
+}
