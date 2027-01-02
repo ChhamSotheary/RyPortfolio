@@ -176,12 +176,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div className="scroll-indicator">
-        <div className="mouse">
-          <div className="wheel" aria-hidden="true" />
-        </div>
-        <span className="scroll-label">{t('hero.scrollLabel')}</span>
-      </div>
     </section>
   )
 }
