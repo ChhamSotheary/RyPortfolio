@@ -173,11 +173,10 @@ const km = {
         description: 'គេហទំព័រហាងលក់សម្លៀកបំពាក់ដែលបានបង្ហោះនៅលើ Vercel។',
         alt: 'រូបភាពគម្រោងគេហទំព័រ Fashion Store Cambodia',
       },
-      'coming-soon-one': {
-        title: 'គម្រោងថ្មីឆាប់ៗនេះ',
-        description: 'គម្រោងថ្មីកំពុងស្ថិតក្នុងដំណាក់កាលអភិវឌ្ឍ។',
-        alt: 'រូបភាពតំណាងគម្រោងថ្មី',
-        status: 'ឆាប់ៗនេះ',
+      khmerbite: {
+        title: 'KhmerBite',
+        description: 'គេហទំព័របញ្ជាទិញ និងដឹកជញ្ជូនម្ហូបខ្មែរ។',
+        alt: 'រូបភាពគេហទំព័របញ្ជាទិញម្ហូបខ្មែរ KhmerBite',
       },
       'coming-soon-two': {
         title: 'គម្រោងថ្មីឆាប់ៗនេះ',

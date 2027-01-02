@@ -174,11 +174,10 @@ const en = {
         description: 'A fashion storefront project deployed on Vercel.',
         alt: 'Fashion Store Cambodia website preview',
       },
-      'coming-soon-one': {
-        title: 'Project Coming Soon',
-        description: 'New project in progress.',
-        alt: 'Placeholder preview for an upcoming project',
-        status: 'Coming Soon',
+      khmerbite: {
+        title: 'KhmerBite',
+        description: 'A Cambodian food ordering and delivery website.',
+        alt: 'KhmerBite Cambodian food delivery website preview',
       },
       'coming-soon-two': {
         title: 'Project Coming Soon',
