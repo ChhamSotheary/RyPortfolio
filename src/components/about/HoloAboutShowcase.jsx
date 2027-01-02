@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useReducedMotion } from 'framer-motion'
+import { useLanguage } from '../../hooks/useLanguage'
 
 /**
  * HolographicAboutShowcase — right-side 3D holographic developer stage.
@@ -10,6 +11,7 @@ import { useReducedMotion } from 'framer-motion'
 export default function HoloAboutShowcase() {
   const stageRef = useRef(null)
   const reduceMotion = useReducedMotion()
+  const { t } = useLanguage()
 
   useEffect(() => {
     if (reduceMotion) return undefined
@@ -53,7 +55,7 @@ export default function HoloAboutShowcase() {
   }, [reduceMotion])
 
   return (
-    <div className="about-holo-stage" ref={stageRef} aria-label="Holographic developer profile">
+    <div className="about-holo-stage" ref={stageRef} aria-label={t('about.holo.ariaLabel')}>
       <div className="about-holo-rig">
         {/* ambient glow behind the portrait */}
         <div className="about-holo-ambient" aria-hidden="true" />
@@ -78,7 +80,7 @@ export default function HoloAboutShowcase() {
           <img
             className="about-portrait"
             src={`${import.meta.env.BASE_URL}images/imageprofile.png`}
-            alt="CHHAM SOTHEARY"
+            alt={t('about.holo.portraitAlt')}
             draggable={false}
           />
           <div className="about-portrait-fade" aria-hidden="true" />
@@ -88,15 +90,15 @@ export default function HoloAboutShowcase() {
 
         {/* Panel A — upper-left */}
         <div className="about-panel about-panel--a">
-          <span className="about-panel-label">/// Frontend Developer</span>
-          <span className="about-panel-value">Web Developer</span>
+          <span className="about-panel-label">{t('about.holo.roleLabel')}</span>
+          <span className="about-panel-value">{t('about.holo.roleValue')}</span>
         </div>
 
         {/* Panel B — upper-right with green dot + 4-segment bar */}
         <div className="about-panel about-panel--b">
           <div className="about-panel-row">
             <span className="about-status-dot" aria-hidden="true" />
-            <span className="about-panel-label">PROFILE ONLINE</span>
+            <span className="about-panel-label">{t('about.holo.statusLabel')}</span>
           </div>
           <div className="about-bar" aria-hidden="true">
             <span className="about-bar-seg" />
@@ -108,7 +110,7 @@ export default function HoloAboutShowcase() {
 
         {/* Panel C — right: technologies */}
         <div className="about-panel about-panel--c">
-          <span className="about-panel-label">TECHNOLOGIES</span>
+          <span className="about-panel-label">{t('about.holo.techLabel')}</span>
           <div className="about-tech-list">
             <span className="about-tech">REACT.JS</span>
             <span className="about-tech">JAVASCRIPT</span>

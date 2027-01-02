@@ -1,20 +1,23 @@
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { useScrollSpy } from '../hooks/useScrollSpy'
+import { useLanguage } from '../hooks/useLanguage'
+import LanguageSwitcher from './LanguageSwitcher'
 
-const links = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'education', label: 'Education' },
-  { id: 'certificates', label: 'Certificates' },
-  { id: 'contact', label: 'Contact' },
+const linkIds = [
+  'home',
+  'about',
+  'skills',
+  'projects',
+  'education',
+  'certificates',
+  'contact',
 ]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const active = useScrollSpy(links.map((l) => l.id))
+  const active = useScrollSpy(linkIds)
+  const { t } = useLanguage()
 
   const go = (id) => {
     setOpen(false)
@@ -27,31 +30,34 @@ export default function Navbar() {
       <div className="container nav-inner">
         <button className="brand" onClick={() => go('home')}>
           <span className="brand-logo">CS</span>
-          <span className="brand-name">CHHAM SOTHEARY</span>
+          <span className="brand-name">{t('nav.brandName')}</span>
         </button>
         <ul className={`nav-links ${open ? 'open' : ''}`}>
-          {links.map((l) => (
-            <li key={l.id}>
+          {linkIds.map((id) => (
+            <li key={id}>
               <button
-                className={`nav-link ${active === l.id ? 'active' : ''}`}
-                onClick={() => go(l.id)}
+                className={`nav-link ${active === id ? 'active' : ''}`}
+                onClick={() => go(id)}
               >
-                {l.label}
+                {t(`nav.${id}`)}
               </button>
             </li>
           ))}
         </ul>
-        <button className="btn btn-primary nav-cta" onClick={() => go('contact')}>
-          Let's Talk
-        </button>
-        <button
-          className="menu-toggle"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        <div className="nav-actions">
+          <LanguageSwitcher />
+          <button className="btn btn-primary nav-cta" onClick={() => go('contact')}>
+            {t('nav.cta')}
+          </button>
+          <button
+            className="menu-toggle"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={t('nav.toggleMenu')}
+            aria-expanded={open}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
     </nav>
   )

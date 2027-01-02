@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUp, ArrowUpRight, Check, Copy, MapPin } from 'lucide-react'
+import { useLanguage } from '../hooks/useLanguage'
 
-const links = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'education', label: 'Education' },
-  { id: 'certificates', label: 'Certificates' },
-  { id: 'contact', label: 'Contact' },
+const linkIds = [
+  'home',
+  'about',
+  'skills',
+  'projects',
+  'education',
+  'certificates',
+  'contact',
 ]
 
 const socials = [
@@ -33,6 +34,7 @@ const easeOut = [0.22, 1, 0.36, 1]
 
 export default function Footer() {
   const reduceMotion = useReducedMotion()
+  const { t } = useLanguage()
   const [copied, setCopied] = useState(false)
   const [activeId, setActiveId] = useState(null)
   const [hoveredId, setHoveredId] = useState(null)
@@ -112,41 +114,41 @@ export default function Footer() {
               {...reveal(0)}
               className="max-w-2xl font-heading text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[2.65rem]"
             >
-              Let&apos;s build something{' '}
+              {t('footer.headlinePrefix')}{' '}
               <span className="bg-gradient-to-r from-[#818CF8] via-[#A78BFA] to-[#6366F1] bg-clip-text text-transparent">
-                reliable together.
+                {t('footer.headlineHighlight')}
               </span>
             </motion.h2>
 
-            <nav aria-label="Footer navigation">
+            <nav aria-label={t('footer.navAria')}>
               <ul
                 className="flex flex-wrap items-center gap-x-7 gap-y-3"
                 onMouseLeave={() => setHoveredId(null)}
               >
-                {links.map((link, idx) => {
-                  const isHighlighted = indicatorId === link.id
+                {linkIds.map((id, idx) => {
+                  const isHighlighted = indicatorId === id
                   return (
                     <motion.li
-                      key={link.id}
+                      key={id}
                       {...reveal(0.06 + idx * 0.04)}
                     >
                       <a
-                        href={`#${link.id}`}
+                        href={`#${id}`}
                         onClick={(e) => {
                           e.preventDefault()
-                          scrollTo(link.id)
+                          scrollTo(id)
                         }}
-                        onMouseEnter={() => setHoveredId(link.id)}
-                        onFocus={() => setFocusedId(link.id)}
+                        onMouseEnter={() => setHoveredId(id)}
+                        onFocus={() => setFocusedId(id)}
                         onBlur={() =>
                           setFocusedId((prev) =>
-                            prev === link.id ? null : prev
+                            prev === id ? null : prev
                           )
                         }
-                        aria-current={activeId === link.id ? 'page' : undefined}
+                        aria-current={activeId === id ? 'page' : undefined}
                         className="relative inline-flex min-h-10 items-center py-1.5 text-sm font-medium text-slate-300 transition-colors duration-200 hover:text-white focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090B16] motion-reduce:transition-none"
                       >
-                        <span>{link.label}</span>
+                        <span>{t(`nav.${id}`)}</span>
                         {isHighlighted && (
                           <motion.span
                             layoutId="footer-nav-underline"
@@ -171,7 +173,7 @@ export default function Footer() {
             </nav>
 
             <ul
-              aria-label="Social links"
+              aria-label={t('footer.socialAria')}
               className="flex flex-wrap items-center gap-3.5"
             >
               {socials.map((social, idx) => (
@@ -228,7 +230,7 @@ export default function Footer() {
                     CHHAM SOTHEARY
                   </p>
                   <p className="truncate text-xs text-slate-400">
-                    Backend / Web Dev • Norton University
+                    {t('footer.roleLine')}
                   </p>
                 </div>
               </div>
@@ -236,7 +238,7 @@ export default function Footer() {
               <div className="mt-4 mb-4 h-px w-full bg-gradient-to-r from-transparent via-indigo-400/35 to-transparent" />
 
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
-                Contact me
+                {t('footer.contactLabel')}
               </p>
 
               <div className="mt-2.5 flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-2.5">
@@ -251,7 +253,7 @@ export default function Footer() {
                   onClick={copyEmail}
                   whileTap={reduceMotion ? undefined : { scale: 0.95 }}
                   className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-indigo-400/45 hover:bg-indigo-500/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090D1D] motion-reduce:transition-none"
-                  aria-label={copied ? 'Email copied' : 'Copy email address'}
+                  aria-label={copied ? t('footer.copiedAria') : t('footer.copyAria')}
                 >
                   <motion.span
                     key={copied ? 'copied' : 'copy'}
@@ -271,7 +273,7 @@ export default function Footer() {
                     ) : (
                       <Copy size={14} aria-hidden="true" />
                     )}
-                    <span>{copied ? 'Copied' : 'Copy'}</span>
+                    <span>{copied ? t('footer.copied') : t('footer.copy')}</span>
                   </motion.span>
                 </motion.button>
               </div>
@@ -288,7 +290,7 @@ export default function Footer() {
                   aria-hidden="true"
                   className="footer-sheen pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full motion-reduce:hidden"
                 />
-                <span className="relative">Send a Message</span>
+                <span className="relative">{t('footer.sendMessage')}</span>
                 <ArrowUpRight
                   size={16}
                   className="relative transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
@@ -306,10 +308,10 @@ export default function Footer() {
         >
           <p className="flex items-center gap-2">
             <MapPin size={14} className="text-indigo-400/80" aria-hidden="true" />
-            <span>Phnom Penh, Cambodia</span>
+            <span>{t('footer.location')}</span>
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <p>© 2027 CHHAM SOTHEARY. All rights reserved.</p>
+            <p>{t('footer.copyright')}</p>
             <motion.button
               type="button"
               onClick={() =>
@@ -322,7 +324,7 @@ export default function Footer() {
               transition={{ duration: 0.2, ease: easeOut }}
               className="group inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-slate-300 transition-colors duration-300 hover:border-indigo-400/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090B16] motion-reduce:transition-none"
             >
-              <span>Back to Top</span>
+              <span>{t('footer.backToTop')}</span>
               <ArrowUp
                 size={14}
                 className="transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"

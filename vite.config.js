@@ -3,6 +3,6 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: process.env.VERCEL ? '/' : '/RyPortfolio/',
+  base: process.env.VERCEL === '1' ? '/' : '/RyPortfolio/',
   plugins: [react(), tailwindcss()],
 })

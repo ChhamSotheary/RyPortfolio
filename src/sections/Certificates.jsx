@@ -4,12 +4,15 @@ import { ExternalLink, FileText, X } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import GhostText from '../components/GhostText'
 import certificates from '../data/certificates'
+import { useLanguage } from '../hooks/useLanguage'
 import '../styles/certificates.css'
 
 export default function Certificates() {
   const [active, setActive] = useState(null)
   const reduceMotion = useReducedMotion()
+  const { t, dict } = useLanguage()
   const selected = certificates.find((c) => c.id === active)
+  const selectedLoc = selected ? dict.certificates.items[selected.id] || {} : {}
 
   useEffect(() => {
     if (!active) return
@@ -50,12 +53,19 @@ export default function Certificates() {
       <div className="container">
         <GhostText word="CERTS" />
         <SectionHeading
-          eyebrow="LEARNING MILESTONES"
-          title="Certificates & Achievements"
-          description="05 Certificates Earned"
+          eyebrow={t('certificates.eyebrow')}
+          title={t('certificates.title')}
+          description={t('certificates.description')}
         />
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {certificates.map((c, i) => (
+          {certificates.map((c, i) => {
+            const loc = dict.certificates.items[c.id] || {}
+            const title = loc.title || c.title
+            const category = loc.category || c.category
+            const organization = loc.organization || c.organization
+            const date = loc.date || c.date
+            const alt = loc.alt || c.alt
+            return (
             <motion.div
               key={c.id}
               custom={i}
@@ -70,7 +80,7 @@ export default function Certificates() {
                 <button
                   className="cert-thumb-btn group relative block h-full w-full"
                   onClick={() => setActive(c.id)}
-                  aria-label={`View ${c.title}`}
+                  aria-label={`${t('certificates.viewPrefix')} ${title}`}
                 >
                   {isPdf(c) ? (
                     <span className="cert-pdf-tile flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#1b1140] via-[#0D1324] to-[#0B1020]">
@@ -81,7 +91,7 @@ export default function Certificates() {
                     <>
                       <img
                         src={c.image}
-                        alt={c.alt}
+                        alt={alt}
                         loading="lazy"
                         className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                         onError={(e) => { e.currentTarget.style.display = 'none' }}
@@ -94,11 +104,11 @@ export default function Certificates() {
               </div>
               <div className="flex flex-1 flex-col gap-1.5 p-5">
                 <span className={`cert-category ${categoryTint(c.category)}`}>
-                  {c.category.toUpperCase()}
+                  {category.toUpperCase()}
                 </span>
-                <h3 className="text-base font-bold leading-snug text-white">{c.title}</h3>
-                <p className="text-sm text-slate-300/80">{c.organization}</p>
-                <p className="font-mono text-xs text-slate-400">{c.date}</p>
+                <h3 className="text-base font-bold leading-snug text-white">{title}</h3>
+                <p className="text-sm text-slate-300/80">{organization}</p>
+                <p className="font-mono text-xs text-slate-400">{date}</p>
                 {hasExternalLink(c) && (
                   <a
                     className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-indigo-300 hover:text-indigo-200"
@@ -106,12 +116,13 @@ export default function Certificates() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    View Certificate <ExternalLink size={14} />
+                    {t('certificates.viewCertificate')} <ExternalLink size={14} />
                   </a>
                 )}
               </div>
             </motion.div>
-          ))}
+            )
+          })}
         </div>
       </div>
 
@@ -127,7 +138,7 @@ export default function Certificates() {
             transition={{ duration: 0.2 }}
             role="dialog"
             aria-modal="true"
-            aria-label={selected.title}
+            aria-label={selectedLoc.title || selected.title}
           >
             <motion.div
               className="cert-modal-dialog"
@@ -139,15 +150,15 @@ export default function Certificates() {
             >
               <div className="cert-modal-header">
                 <div className="cert-modal-info">
-                  <h3>{selected.title}</h3>
+                  <h3>{selectedLoc.title || selected.title}</h3>
                   <p className="cert-modal-meta">
-                    {selected.organization} · {selected.date}
+                    {selectedLoc.organization || selected.organization} · {selectedLoc.date || selected.date}
                   </p>
                 </div>
                 <button
                   className="cert-modal-close"
                   onClick={() => setActive(null)}
-                  aria-label="Close"
+                  aria-label={t('certificates.close')}
                 >
                   <X size={18} />
                 </button>
@@ -166,14 +177,14 @@ export default function Certificates() {
                         target="_blank"
                         rel="noreferrer"
                       >
-                        Open Original PDF <ExternalLink size={14} />
+                        {t('certificates.openPdf')} <ExternalLink size={14} />
                       </a>
                     )}
                   </div>
                 ) : (
                   <img
                     src={selected.image}
-                    alt={selected.alt}
+                    alt={selectedLoc.alt || selected.alt}
                     onError={(e) => { e.currentTarget.style.display = 'none' }}
                   />
                 )}

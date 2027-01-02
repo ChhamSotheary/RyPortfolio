@@ -13,31 +13,32 @@ import {
   Clock,
 } from 'lucide-react'
 import GhostText from '../components/GhostText'
+import { useLanguage } from '../hooks/useLanguage'
 
 const EMAIL = 'chhamsotheary99@gmail.com'
 
 const contactMethods = [
   {
-    label: 'Email',
+    key: 'email',
     value: EMAIL,
     href: `mailto:${EMAIL}`,
     Icon: Mail,
     copyable: true,
   },
   {
-    label: 'Telegram',
+    key: 'telegram',
     value: 't.me/sothearychham20',
     href: 'https://t.me/sothearychham20',
     Icon: Send,
   },
   {
-    label: 'LinkedIn',
+    key: 'linkedin',
     value: 'chham-sotheary',
     href: 'https://www.linkedin.com/in/chham-sotheary-187341405/',
     Icon: AtSign,
   },
   {
-    label: 'GitHub',
+    key: 'github',
     value: 'ChhamSotheary',
     href: 'https://github.com/ChhamSotheary',
     Icon: Code2,
@@ -48,6 +49,7 @@ const easeOut = [0.22, 1, 0.36, 1]
 
 export default function Contact() {
   const reduceMotion = useReducedMotion()
+  const { t } = useLanguage()
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | error | sending | sent
@@ -73,12 +75,12 @@ export default function Contact() {
 
   const validate = () => {
     const nextErrors = {}
-    if (!form.name.trim()) nextErrors.name = 'Name is required'
-    if (!form.email.trim()) nextErrors.email = 'Email is required'
+    if (!form.name.trim()) nextErrors.name = t('contact.errors.nameRequired')
+    if (!form.email.trim()) nextErrors.email = t('contact.errors.emailRequired')
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      nextErrors.email = 'Invalid email format'
+      nextErrors.email = t('contact.errors.emailInvalid')
     }
-    if (!form.message.trim()) nextErrors.message = 'Message is required'
+    if (!form.message.trim()) nextErrors.message = t('contact.errors.messageRequired')
     setErrors(nextErrors)
     return Object.keys(nextErrors).length === 0
   }
@@ -131,22 +133,22 @@ export default function Contact() {
               <span className="contact-pulse-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            AVAILABLE FOR WORK
+            {t('contact.available')}
           </span>
 
           <p className="mt-5 font-mono text-xs uppercase tracking-[0.2em] text-slate-400">
-            CONTACT / ESTABLISH CONNECTION
+            {t('contact.eyebrow')}
           </p>
 
           <h2 className="mt-3 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl">
-            Let&apos;s Build Something{' '}
+            {t('contact.titlePrefix')}{' '}
             <span className="bg-gradient-to-r from-[#818CF8] via-[#A78BFA] to-[#6366F1] bg-clip-text text-transparent">
-              Amazing.
+              {t('contact.titleHighlight')}
             </span>
           </h2>
 
           <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300/85">
-            Have a project idea, question, or opportunity? Feel free to reach out.
+            {t('contact.subtitle')}
           </p>
         </motion.div>
 
@@ -179,15 +181,16 @@ export default function Contact() {
               />
 
               <h3 className="relative font-mono text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">
-                /// DIRECT CONTACT
+                {t('contact.directTitle')}
               </h3>
 
               <div className="relative mt-4 divide-y divide-white/[0.08]">
                 {contactMethods.map((method, idx) => {
                   const Icon = method.Icon
+                  const label = t(`contact.methods.${method.key}`)
                   return (
                     <motion.div
-                      key={method.label}
+                      key={method.key}
                       {...reveal(0.12 + idx * 0.06)}
                       whileHover={reduceMotion ? undefined : { x: 4 }}
                       transition={{ duration: 0.2, ease: easeOut }}
@@ -204,7 +207,7 @@ export default function Contact() {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
-                            {method.label}
+                            {label}
                           </span>
                           <span className="block truncate text-sm font-medium text-slate-100 transition-colors group-hover:text-white">
                             {method.value}
@@ -222,14 +225,14 @@ export default function Contact() {
                           type="button"
                           onClick={copyEmail}
                           className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-indigo-400/45 hover:bg-indigo-500/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090D1D] motion-reduce:transition-none"
-                          aria-label={copied ? 'Email copied' : 'Copy email address'}
+                          aria-label={copied ? t('contact.copiedAria') : t('contact.copyAria')}
                         >
                           {copied ? (
                             <Check size={14} className="text-emerald-400" aria-hidden="true" />
                           ) : (
                             <Copy size={14} aria-hidden="true" />
                           )}
-                          <span>{copied ? 'Copied' : 'Copy'}</span>
+                          <span>{copied ? t('contact.copied') : t('contact.copy')}</span>
                         </button>
                       )}
                     </motion.div>
@@ -240,7 +243,7 @@ export default function Contact() {
 
             <div className="flex items-center gap-2.5 rounded-2xl border border-white/[0.08] bg-[#0B1022]/75 px-4 py-3 text-xs text-slate-300 backdrop-blur-md">
               <Clock size={15} className="shrink-0 text-indigo-300" aria-hidden="true" />
-              <span>Typical reply: within 24 hours</span>
+              <span>{t('contact.replyNote')}</span>
             </div>
           </motion.div>
 
@@ -253,10 +256,10 @@ export default function Contact() {
                 </span>
                 <div className="min-w-0">
                   <h3 className="font-heading text-base font-bold tracking-wider text-white sm:text-lg">
-                    SEND A MESSAGE
+                    {t('contact.formTitle')}
                   </h3>
                   <p className="text-xs text-slate-400 sm:text-sm">
-                    Tell me about your idea and I&apos;ll get back to you.
+                    {t('contact.formDesc')}
                   </p>
                 </div>
               </div>
@@ -267,12 +270,12 @@ export default function Contact() {
                     htmlFor="c-name"
                     className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-300"
                   >
-                    YOUR NAME *
+                    {t('contact.nameLabel')}
                   </label>
                   <input
                     id="c-name"
                     type="text"
-                    placeholder="Your name"
+                    placeholder={t('contact.namePlaceholder')}
                     value={form.name}
                     onChange={(e) => handleFieldChange('name', e.target.value)}
                     aria-invalid={Boolean(errors.name)}
@@ -288,12 +291,12 @@ export default function Contact() {
                     htmlFor="c-email"
                     className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-300"
                   >
-                    YOUR EMAIL *
+                    {t('contact.emailLabel')}
                   </label>
                   <input
                     id="c-email"
                     type="email"
-                    placeholder="your.email@example.com"
+                    placeholder={t('contact.emailPlaceholder')}
                     value={form.email}
                     onChange={(e) => handleFieldChange('email', e.target.value)}
                     aria-invalid={Boolean(errors.email)}
@@ -309,12 +312,12 @@ export default function Contact() {
                     htmlFor="c-message"
                     className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-300"
                   >
-                    YOUR MESSAGE *
+                    {t('contact.messageLabel')}
                   </label>
                   <textarea
                     id="c-message"
                     rows={5}
-                    placeholder="How can I help you?"
+                    placeholder={t('contact.messagePlaceholder')}
                     value={form.message}
                     onChange={(e) => handleFieldChange('message', e.target.value)}
                     aria-invalid={Boolean(errors.message)}
@@ -335,7 +338,7 @@ export default function Contact() {
                     className="contact-sheen pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full motion-reduce:hidden"
                   />
                   <span className="relative">
-                    {status === 'sending' ? 'Sending...' : 'Send Message'}
+                    {status === 'sending' ? t('contact.sending') : t('contact.sendMessage')}
                   </span>
                   {status !== 'sending' && (
                     <>
@@ -351,7 +354,7 @@ export default function Contact() {
 
                 <p className="flex items-center justify-center gap-2 text-xs text-slate-400">
                   <Lock size={13} aria-hidden="true" />
-                  <span>Your information is safe with me.</span>
+                  <span>{t('contact.privacy')}</span>
                 </p>
 
                 <p
@@ -368,12 +371,12 @@ export default function Contact() {
                   }`}
                 >
                   {status === 'sent'
-                    ? 'Message sent. Thank you!'
+                    ? t('contact.statusSent')
                     : status === 'error'
-                      ? 'Please check the highlighted fields.'
+                      ? t('contact.statusError')
                       : status === 'sending'
-                        ? 'Sending...'
-                        : 'Ready to send.'}
+                        ? t('contact.statusSending')
+                        : t('contact.statusIdle')}
                 </p>
               </form>
             </div>

@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import GhostText from '../components/GhostText'
 import education from '../data/education'
+import { useLanguage } from '../hooks/useLanguage'
 
 const easeOut = [0.22, 1, 0.36, 1]
 
@@ -10,6 +11,7 @@ export default function Education() {
   const [openId, setOpenId] = useState(null)
   const reduceMotion = useReducedMotion()
   const frameRef = useRef(null)
+  const { t, dict } = useLanguage()
 
   const toggle = (id) => setOpenId((current) => (current === id ? null : id))
 
@@ -48,10 +50,10 @@ export default function Education() {
         <div className="space-y-5 lg:col-span-7">
           <motion.div {...reveal(0)} className="mb-6">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">
-              MY JOURNEY
+              {t('education.eyebrow')}
             </p>
             <h2 className="mt-2.5 inline-flex items-center gap-2.5 font-heading text-3xl font-bold tracking-tight text-white sm:text-5xl">
-              <span>Education</span>
+              <span>{t('education.title')}</span>
               <span
                 className="inline-block h-2 w-2 rounded-full bg-gradient-to-br from-[#6366F1] to-[#8B5CF6]"
                 aria-hidden="true"
@@ -72,6 +74,14 @@ export default function Education() {
           <ol className="space-y-5">
             {education.map((item, idx) => {
               const expanded = openId === item.id
+              const loc = dict.education.items[item.id] || {}
+              const institution = loc.institution || item.institution
+              const level = loc.level || item.level
+              const program = loc.program || item.program
+              const status = loc.status || item.status
+              const period = loc.period || item.period
+              const description = loc.description || item.description
+              const viewDetails = loc.viewDetails || item.viewDetails
               return (
                 <motion.li
                   key={item.id}
@@ -87,28 +97,28 @@ export default function Education() {
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <h3 className="font-heading text-base font-semibold leading-snug text-white sm:text-lg">
-                        {item.institution}
+                        {institution}
                       </h3>
                       <p className="mt-1 text-xs font-medium text-indigo-300/90 sm:text-sm">
-                        {item.level}
-                        {item.program ? ` — ${item.program}` : ''}
+                        {level}
+                        {program ? ` — ${program}` : ''}
                       </p>
-                      {item.status && (
+                      {status && (
                         <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-medium text-indigo-300/90 sm:text-sm">
                           <span
                             className="h-1.5 w-1.5 rounded-full bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.8)]"
                             aria-hidden="true"
                           />
-                          {item.status}
+                          {status}
                         </p>
                       )}
                     </div>
 
                     <div className="flex shrink-0 items-center gap-2.5">
                       <span className="font-mono text-xs font-medium text-indigo-300/90 sm:text-sm">
-                        {item.period}
+                        {period}
                       </span>
-                      {item.viewDetails && (
+                      {viewDetails && (
                         <button
                           type="button"
                           onClick={() => toggle(item.id)}
@@ -124,7 +134,9 @@ export default function Education() {
                             aria-hidden="true"
                           />
                           <span className="sr-only">
-                            {expanded ? 'Hide' : 'View'} details for {item.institution}
+                            {expanded
+                              ? `${t('education.hideDetailsLabel')} ${institution}`
+                              : `${t('education.viewDetailsLabel')} ${institution}`}
                           </span>
                         </button>
                       )}
@@ -132,10 +144,10 @@ export default function Education() {
                   </div>
 
                   <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
-                    {item.description}
+                    {description}
                   </p>
 
-                  {item.viewDetails && (
+                  {viewDetails && (
                     <motion.div
                       id={`education-detail-${item.id}`}
                       initial={false}
@@ -151,7 +163,7 @@ export default function Education() {
                     >
                       <div className="pt-3.5">
                         <p className="border-l-2 border-indigo-400/45 pl-3.5 text-sm leading-relaxed text-slate-300/90 sm:text-[15px]">
-                          {item.viewDetails}
+                          {viewDetails}
                         </p>
                       </div>
                     </motion.div>
@@ -191,8 +203,8 @@ export default function Education() {
             >
               <img
                 src={`${import.meta.env.BASE_URL}images/nortonimage.png`}
-                alt="Norton University"
-                className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                alt={t('education.portraitAlt')}
+                className="education-img h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 width={1200}
                 height={1200}
               />
@@ -207,7 +219,7 @@ export default function Education() {
                 className="h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-400"
                 aria-hidden="true"
               />
-              <span>Norton University — CS degree, 2024–2028</span>
+              <span>{t('education.caption')}</span>
             </p>
           </motion.div>
         </div>

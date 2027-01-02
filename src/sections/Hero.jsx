@@ -3,6 +3,7 @@ import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } fro
 import { Mail, MapPin, ArrowRight } from 'lucide-react'
 import GhostText from '../components/GhostText'
 import profile from '../data/profile'
+import { useLanguage } from '../hooks/useLanguage'
 import '../styles/hero.css'
 
 const techBadges = [
@@ -18,7 +19,7 @@ const codeTokens = `\
   <span class="id">learning</span><span class="punc">:</span> <span class="bool">true</span>
 <span class="punc">};</span>`
 
-function PortraitHero() {
+function PortraitHero({ altText }) {
   const reduceMotion = useReducedMotion()
   const ref = useRef(null)
 
@@ -96,7 +97,7 @@ function PortraitHero() {
           animate={floatAnim}
         >
           <div className="portrait-card">
-            <img src={`${import.meta.env.BASE_URL}images/imageprofile.png`} alt="CHHAM SOTHEARY" className="relative z-10 w-full h-full object-cover object-top opacity-100 visible" />
+            <img src={`${import.meta.env.BASE_URL}images/imageprofile.png`} alt={altText} className="relative z-10 w-full h-full object-cover object-top opacity-100 visible" />
             <motion.div className="floating-badge badge-top-left" animate={badgeAnim(0)}>
               <img src={techBadges[0].icon} alt={techBadges[0].name} width="16" height="16" onError={(e) => { e.currentTarget.style.display = 'none' }} />
               <span>{techBadges[0].name}</span>
@@ -131,6 +132,8 @@ function PortraitHero() {
 }
 
 export default function Hero() {
+  const { t } = useLanguage()
+
   return (
     <section id="home" className="hero-section section">
       <div className="hero-container">
@@ -139,23 +142,23 @@ export default function Hero() {
           <div className="hero-left reveal">
             <div className="availability-badge">
               <span className="status-dot" aria-hidden="true"></span>
-              AVAILABLE FOR INTERNSHIP OPPORTUNITIES
+              {t('hero.availability')}
             </div>
             <h1 className="hero-title">
-              <span className="hero-hi">Hi, I'm</span>{' '}
-              <span className="hero-name">CHHAM</span>
-              <span className="hero-name hero-name-last">SOTHEARY</span>
+              <span className="hero-hi">{t('hero.greeting')}</span>{' '}
+              <span className="hero-name">{t('hero.firstName')}</span>
+              <span className="hero-name hero-name-last">{t('hero.lastName')}</span>
             </h1>
             <div className="hero-role-row">
-              <span className="hero-role">{profile.role}</span>
-              <span className="code-badge">&lt;student /&gt;</span>
+              <span className="hero-role">{t('hero.role')}</span>
+              <span className="code-badge">{t('hero.studentBadge')}</span>
             </div>
-            <p className="hero-desc">{profile.description}</p>
+            <p className="hero-desc">{t('hero.description')}</p>
             <div className="hero-buttons">
               <a className="btn btn-hero-primary" href="#projects">
-                Explore My Work <ArrowRight size={16} className="btn-arrow" />
+                {t('hero.exploreCta')} <ArrowRight size={16} className="btn-arrow" />
               </a>
-              <a className="btn btn-hero-secondary" href="#contact">Contact Me</a>
+              <a className="btn btn-hero-secondary" href="#contact">{t('hero.contactCta')}</a>
             </div>
             <div className="hero-contact-row">
               <div className="contact-item">
@@ -164,12 +167,12 @@ export default function Hero() {
               </div>
               <div className="contact-item">
                 <MapPin size={16} />
-                <span>Svay Rieng, Cambodia</span>
+                <span>{t('hero.location')}</span>
               </div>
             </div>
           </div>
           <div className="hero-right reveal">
-            <PortraitHero />
+            <PortraitHero altText={t('hero.portraitAlt')} />
           </div>
         </div>
       </div>
@@ -177,7 +180,7 @@ export default function Hero() {
         <div className="mouse">
           <div className="wheel" aria-hidden="true" />
         </div>
-        <span className="scroll-label">SCROLL</span>
+        <span className="scroll-label">{t('hero.scrollLabel')}</span>
       </div>
     </section>
   )

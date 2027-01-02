@@ -1,13 +1,8 @@
 import SectionHeading from '../components/SectionHeading'
 import GhostText from '../components/GhostText'
 import techCategories from '../data/skills'
+import { useLanguage } from '../hooks/useLanguage'
 import '../styles/tech-stack.css'
-
-const sparseNotes = {
-  database: 'Relational storage',
-  'design-tools': 'UI prototyping',
-  'operating-systems': 'CLI & server workflows',
-}
 
 const categoryClass = (id) => `skill-card--${id}`
 
@@ -40,31 +35,34 @@ const monogram = (name) => {
 }
 
 export default function TechStack() {
+  const { t, dict } = useLanguage()
+
   return (
     <section id="skills" className="tech-stack-page section">
       <div className="container section-grid">
         <GhostText word="TECH" />
         <div className="section-glow" aria-hidden="true" />
         <SectionHeading
-          eyebrow="TOOLS & TECHNOLOGIES"
-          title="Tech"
-          gradientWord="Stack"
-          description="A focused toolkit for building clean, practical web experiences."
+          eyebrow={t('skills.eyebrow')}
+          title={t('skills.title')}
+          gradientWord={t('skills.gradientWord')}
+          description={t('skills.description')}
         />
         <div className="skills-grid">
           {techCategories.map((cat) => {
             const count = cat.technologies.length
-            const note = sparseNotes[cat.id]
+            const localized = dict.skills.categories[cat.id]
+            const note = localized?.note
             return (
               <div
                 key={cat.id}
                 className={`skill-card reveal ${categoryClass(cat.id)}`}
               >
                 <div className="card-header">
-                  <h3>{cat.title}</h3>
+                  <h3>{localized?.title || cat.title}</h3>
                   <span className="count-pill">{count}</span>
                 </div>
-                <p className="skill-desc">{cat.description}</p>
+                <p className="skill-desc">{localized?.description || cat.description}</p>
                 <div className="tech-list">
                   {cat.technologies.map((t) => (
                     <div key={t.name} className="tech-item">

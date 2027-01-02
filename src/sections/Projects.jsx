@@ -3,10 +3,12 @@ import { motion, useReducedMotion } from 'framer-motion'
 import SectionHeading from '../components/SectionHeading'
 import GhostText from '../components/GhostText'
 import projects from '../data/projects'
+import { useLanguage } from '../hooks/useLanguage'
 import '../styles/projects.css'
 
 export default function Projects() {
   const reduceMotion = useReducedMotion()
+  const { t, dict } = useLanguage()
 
   return (
     <section id="projects" className="projects-page section">
@@ -14,12 +16,18 @@ export default function Projects() {
         <GhostText word="WORK" />
         <div className="section-glow" aria-hidden="true" />
         <SectionHeading
-          eyebrow="THINGS I'VE BEEN BUILDING"
-          title="Featured Projects"
-          description="A small selection of projects I've built and am continuing to develop."
+          eyebrow={t('projects.eyebrow')}
+          title={t('projects.title')}
+          description={t('projects.description')}
         />
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {projects.map((p, i) => (
+          {projects.map((p, i) => {
+            const loc = dict.projects.items[p.id] || {}
+            const title = loc.title || p.title
+            const description = loc.description || p.description
+            const status = loc.status || p.status
+            const alt = loc.alt || p.alt
+            return (
             <motion.div
               key={p.id}
               className="group project-card flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0D1324]/85 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-400/40 hover:shadow-[0_20px_50px_rgba(79,70,229,0.16)]"
@@ -33,18 +41,18 @@ export default function Projects() {
               }
             >
               <div className="project-thumb relative aspect-[16/10] w-full overflow-hidden bg-[#0B1020]">
-                {p.status ? (
+                {status ? (
                   <>
                     <div className="project-preview-coming project-blueprint" aria-hidden="true">
                       <div className="project-shimmer" aria-hidden="true" />
                     </div>
-                    <span className="coming-soon-badge">{p.status}</span>
+                    <span className="coming-soon-badge">{status}</span>
                   </>
                 ) : (
                   <>
                     <img
                       src={p.image}
-                      alt={p.alt}
+                      alt={alt}
                       loading="lazy"
                       draggable={false}
                       onError={(e) => { e.currentTarget.style.display = 'none' }}
@@ -56,17 +64,17 @@ export default function Projects() {
               </div>
               <div className="flex flex-1 flex-col gap-3 p-5">
                 <span className="font-mono text-[11px] tracking-[0.2em] text-indigo-300/85 uppercase">
-                  {p.number ? `PROJECT ${p.number}` : ''}
+                  {p.number ? `${t('projects.projectLabel')} ${p.number}` : ''}
                 </span>
-                <h3 className="text-lg font-bold leading-snug text-white">{p.title}</h3>
-                <p className="text-sm leading-relaxed text-slate-300/80">{p.description}</p>
+                <h3 className="text-lg font-bold leading-snug text-white">{title}</h3>
+                <p className="text-sm leading-relaxed text-slate-300/80">{description}</p>
                 <div className="flex flex-wrap gap-2">
-                  {p.tags.map((t) => (
+                  {p.tags.map((tag) => (
                     <span
-                      key={t}
+                      key={tag}
                       className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-slate-300"
                     >
-                      {t}
+                      {tag}
                     </span>
                   ))}
                 </div>
@@ -79,19 +87,20 @@ export default function Projects() {
                       rel="noreferrer"
                     >
                       <span className="group/link inline-flex items-center gap-1.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                        Live Demo
+                        {t('projects.liveDemo')}
                       </span>
                       <ExternalLink size={14} />
                     </a>
                   ) : (
                     <span className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-slate-400">
-                      In Progress
+                      {t('projects.inProgress')}
                     </span>
                   )}
                 </div>
               </div>
             </motion.div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

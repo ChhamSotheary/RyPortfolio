@@ -8,6 +8,17 @@
   <meta name="description" content="Personal portfolio of CHHAM SOTHEARY, a student and aspiring frontend developer from Cambodia." />
   <meta property="og:title" content="CHHAM SOTHEARY | Frontend Developer" />
   <meta property="og:description" content="Personal portfolio of CHHAM SOTHEARY, a student and aspiring frontend developer from Cambodia." />
+  <script>
+    (function () {
+      try {
+        var lang = localStorage.getItem('portfolio-language');
+        if (lang === 'km' || lang === 'en') {
+          document.documentElement.lang = lang;
+          document.documentElement.setAttribute('data-lang', lang);
+        }
+      } catch (e) {}
+    })();
+  </script>
   </head>
   <body>
     <div id="root"></div>

@@ -420,3 +420,58 @@ button {
   }
 }
 
+/* ===== Khmer Typography (active only when html[lang="km"]) ===== */
+html[lang="km"] body {
+  font-family: 'Noto Sans Khmer', var(--font-sans);
+  line-height: 1.75;
+}
+
+html[lang="km"] h1,
+html[lang="km"] h2,
+html[lang="km"] .hero-section .hero-title,
+html[lang="km"] .section-header h2,
+html[lang="km"] .about-holo-heading,
+html[lang="km"] .education-page h2,
+html[lang="km"] .contact-section h2,
+html[lang="km"] #site-footer h2,
+html[lang="km"] .cert-modal-info h3 {
+  font-family: 'Khmer OS Muol', 'Moul', 'Noto Sans Khmer', serif;
+  font-weight: 400;
+  line-height: 1.48;
+  letter-spacing: 0;
+}
+
+html[lang="km"] h3,
+html[lang="km"] h4,
+html[lang="km"] .about-holo-row-title,
+html[lang="km"] .project-card h3,
+html[lang="km"] .cert-card h3 {
+  font-family: 'Noto Sans Khmer', var(--font-heading);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+html[lang="km"] p,
+html[lang="km"] a,
+html[lang="km"] button,
+html[lang="km"] input,
+html[lang="km"] textarea,
+html[lang="km"] label,
+html[lang="km"] li,
+html[lang="km"] .nav-link,
+html[lang="km"] .eyebrow,
+html[lang="km"] .about-holo-eyebrow,
+html[lang="km"] .availability-badge,
+html[lang="km"] .hero-desc,
+html[lang="km"] .section-desc {
+  font-family: 'Noto Sans Khmer', var(--font-sans);
+  letter-spacing: 0;
+}
+
+html[lang="km"] .hero-desc,
+html[lang="km"] .about-holo-intro,
+html[lang="km"] .about-holo-row-text,
+html[lang="km"] .section-desc {
+  line-height: 1.8;
+}
+

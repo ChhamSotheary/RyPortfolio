@@ -1,34 +1,15 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Code2, Globe2, Server } from 'lucide-react'
 import HoloAboutShowcase from '../components/about/HoloAboutShowcase'
+import { useLanguage } from '../hooks/useLanguage'
 import '../components/about/about-hologram.css'
 
-const rows = [
-  {
-    index: '01',
-    label: 'WHO I AM',
-    title: 'Student & Aspiring Developer',
-    text: 'A student and aspiring frontend developer who enjoys learning programming and creating websites.',
-    Icon: Code2,
-  },
-  {
-    index: '02',
-    label: 'WHAT I DO',
-    title: 'Web Interfaces',
-    text: 'Build responsive and user-friendly web interfaces using modern frontend technologies.',
-    Icon: Globe2,
-  },
-  {
-    index: '03',
-    label: "WHAT I'M LEARNING",
-    title: 'Backend & Full-Stack Path',
-    text: 'Focusing on backend fundamentals, APIs, and databases now, with the goal of becoming a complete web developer.',
-    Icon: Server,
-  },
-]
+const rowIcons = [Code2, Globe2, Server]
 
 export default function About() {
   const reduceMotion = useReducedMotion()
+  const { t, dict } = useLanguage()
+  const rows = dict.about.rows
 
   const fadeUp = {
     initial: reduceMotion ? false : { opacity: 0, y: 20 },
@@ -46,23 +27,19 @@ export default function About() {
           <div className="about-holo-left">
             <p className="about-holo-eyebrow">
               <span className="dot" aria-hidden="true" />
-              ABOUT • 2024–2027
+              {t('about.eyebrow')}
             </p>
 
             <h2 className="about-holo-heading">
-              Passionate About Building for the{' '}
-              <span className="grad">Web.</span>
+              {t('about.headingPrefix')}{' '}
+              <span className="grad">{t('about.headingHighlight')}</span>
             </h2>
 
-            <p className="about-holo-intro">
-              I&apos;m currently developing my knowledge of programming, frontend development, databases,
-              networking, and system administration. I enjoy building websites, exploring new
-              technologies, and improving my development skills through practical projects.
-            </p>
+            <p className="about-holo-intro">{t('about.intro')}</p>
 
             <div className="about-holo-rows divide-y divide-cyan-400/15 border-t border-b border-cyan-400/15">
               {rows.map((r, i) => {
-                const Icon = r.Icon
+                const Icon = rowIcons[i] || Code2
                 return (
                   <motion.div
                     key={r.index}
