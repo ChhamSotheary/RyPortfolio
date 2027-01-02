@@ -96,7 +96,7 @@ function PortraitHero() {
           animate={floatAnim}
         >
           <div className="portrait-card">
-            <img src="/images/imageprofile.png" alt="CHHAM SOTHEARY" className="relative z-10 w-full h-full object-cover object-top opacity-100 visible" />
+            <img src={`${import.meta.env.BASE_URL}images/imageprofile.png`} alt="CHHAM SOTHEARY" className="relative z-10 w-full h-full object-cover object-top opacity-100 visible" />
             <motion.div className="floating-badge badge-top-left" animate={badgeAnim(0)}>
               <img src={techBadges[0].icon} alt={techBadges[0].name} width="16" height="16" onError={(e) => { e.currentTarget.style.display = 'none' }} />
               <span>{techBadges[0].name}</span>

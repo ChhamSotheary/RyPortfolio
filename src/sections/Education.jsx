@@ -59,14 +59,17 @@ export default function Education() {
             <h2 className="education-title">
               Education<span className="education-title-dot" aria-hidden="true" />
             </h2>
-            <span
+            <motion.span
               className="education-rule"
               aria-hidden="true"
               initial={reduceMotion ? false : 'hidden'}
               whileInView={reduceMotion ? undefined : 'visible'}
               viewport={{ once: true, amount: 0.4 }}
               variants={heading}
-              style={{ backgroundImage: 'linear-gradient(90deg, #6366F1, #8B5CF6)' }}
+              style={{
+                backgroundImage: 'linear-gradient(90deg, #6366F1, #8B5CF6)',
+                ...(reduceMotion ? { transform: 'scaleX(1)' } : {}),
+              }}
             />
 
             <ol className="education-list">
@@ -154,7 +157,7 @@ export default function Education() {
             >
               <div className="education-frame-glow" aria-hidden="true" />
               <img
-                src="/images/nortonimage.png"
+                src={`${import.meta.env.BASE_URL}images/nortonimage.png`}
                 alt="Norton University"
                 className="education-img"
                 width={1200}

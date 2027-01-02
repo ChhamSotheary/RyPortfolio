@@ -77,7 +77,7 @@ export default function HoloAboutShowcase() {
         <div className="about-portrait-frame">
           <img
             className="about-portrait"
-            src="/images/imageprofile.png"
+            src={`${import.meta.env.BASE_URL}images/imageprofile.png`}
             alt="CHHAM SOTHEARY"
             draggable={false}
           />

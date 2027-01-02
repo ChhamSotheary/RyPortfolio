@@ -5,7 +5,7 @@ export const certificates = [
     title: 'Basics of Python',
     organization: 'UniAthena & Cambridge International Qualifications',
     date: '15 September 2026',
-    image: '/images/certificates/basics-of-python.png',
+    image: `${import.meta.env.BASE_URL}images/certificates/basics-of-python.png`,
     alt: 'Basics of Python certificate from UniAthena and Cambridge International Qualifications',
     credentialUrl:
       'https://docs.uniathena.com/prod/user_262214733/certificate/262214733_323_1789481745_certificate.pdf',
@@ -16,7 +16,7 @@ export const certificates = [
     title: 'Build with v0',
     organization: 'Vercel',
     date: '7 December 2026',
-    image: '/images/certificates/build-with-v0.png',
+    image: `${import.meta.env.BASE_URL}images/certificates/build-with-v0.png`,
     alt: 'Build with v0 certificate from Vercel',
     credentialUrl:
       'https://vercel.com/academy/v0-foundations/certificate/9T04VpEzCbnN4I9BNm07ZBAD',
@@ -27,7 +27,7 @@ export const certificates = [
     title: 'Special Premier English Laboratory (SPEL)',
     organization: 'Pa\u00f1\u00f1asastra University of Cambodia',
     date: '9 September 2025',
-    image: '/images/certificates/spel-certificate.jpg',
+    image: `${import.meta.env.BASE_URL}images/certificates/spel-certificate.jpg`,
     alt: 'Special Premier English Laboratory certificate from Pa\u00f1\u00f1asastra University of Cambodia',
   },
 {
@@ -36,7 +36,7 @@ export const certificates = [
     title: 'Intensive English Academic Program (IEAP)',
     organization: 'Paññasastra University of Cambodia',
     date: '9 September 2025',
-    image: '/images/certificates/intensive-english-diploma.jpg',
+    image: `${import.meta.env.BASE_URL}images/certificates/intensive-english-diploma.jpg`,
     alt: 'Intensive English Academic Program certificate from Paññasastra University of Cambodia',
   },
   {
@@ -45,10 +45,10 @@ export const certificates = [
     title: '1 Million Prompters',
     organization: 'Certificate of Completion — Chham Sotheary',
     date: '2027',
-    image: '/images/certificates/chham-sotheary-certificate.pdf',
+    image: `${import.meta.env.BASE_URL}images/certificates/chham-sotheary-certificate.pdf`,
     alt: '1 Million Prompters Certificate of Completion for Chham Sotheary (PDF)',
     isPdf: true,
-    credentialUrl: '/images/certificates/chham-sotheary-certificate.pdf',
+    credentialUrl: `${import.meta.env.BASE_URL}images/certificates/chham-sotheary-certificate.pdf`,
   },
 ]
 export default certificates

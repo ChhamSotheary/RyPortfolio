@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 
 // Portrait source. Guarded so an empty/missing value never renders src="".
-const portraitImg = '/images/photo_2026-12-28_21-51-35.jpg'
-const portraitFallback = '/images/imageprofile.png'
+const portraitImg = `${import.meta.env.BASE_URL}images/photo_2026-12-28_21-51-35.jpg`
+const portraitFallback = `${import.meta.env.BASE_URL}images/imageprofile.png`
 
 const TRAIT_PILLS = [
   'Clean Code',
